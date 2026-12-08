@@ -1,0 +1,27 @@
+/* Keydy Academy : reprend les variables, cartes et étiquettes de styles.css. */
+.academy-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:16px;align-items:end;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.academy-filters .btn{white-space:nowrap}
+.academy-count{color:var(--muted);font-size:.95rem;margin:0 0 22px}
+.academy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px}
+.academy-grid>.note{grid-column:1/-1}
+.academy-card{display:flex;flex-direction:column;gap:10px;padding:18px}
+.academy-card h3{margin:4px 0 0}
+.academy-media{aspect-ratio:16/9;width:100%;border-radius:14px;display:grid;place-items:center;text-align:center;background:linear-gradient(135deg,var(--navy),#1b4e7c);background-size:cover;background-position:center;color:#fff;font-weight:700}
+.academy-pending span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px;font-size:.92rem}
+.academy-play{border:0;cursor:pointer;font:inherit;gap:6px;align-content:center}
+.academy-play:focus-visible{outline:3px solid var(--blue-2);outline-offset:3px}
+.academy-play-icon{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--blue);display:grid;place-items:center;font-size:1.5rem;margin:auto}
+.academy-player{border-radius:14px;box-shadow:none}
+.academy-badges{display:flex;flex-wrap:wrap;gap:6px}
+.academy-badges .tag{margin-top:0}
+.academy-tag-pilot{background:#e7f1fe;color:#1956a7}
+.academy-tag-dev{background:#fdf1e3;color:#b45309}
+.academy-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.9rem;font-weight:600;color:#53657b!important}
+.academy-details summary{cursor:pointer;font-weight:700;color:var(--navy-2)}
+.academy-details p{margin-top:8px!important;font-size:.95rem}
+.academy-chapters{margin:8px 0 0;padding-left:0;list-style:none;color:var(--muted);font-size:.93rem}
+.academy-chapters li{display:flex;gap:10px;padding:3px 0}
+.academy-time{font-variant-numeric:tabular-nums;color:#37628c;font-weight:700;white-space:nowrap}
+.academy-link{margin-top:auto!important;padding-top:6px}
+@media(max-width:980px){.academy-filters{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.academy-filters{grid-template-columns:1fr}.academy-filters .btn{width:100%}}

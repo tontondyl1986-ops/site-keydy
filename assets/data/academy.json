@@ -1,0 +1,1790 @@
+{
+  "version": 1,
+  "genereLe": "2026-12-08",
+  "source": "Keydy Video Studio : scénarios et inventory/modules-a-presenter.json",
+  "statutsProduit": [
+    "disponible",
+    "pilote",
+    "projet en développement"
+  ],
+  "categories": {
+    "presentation-generale": "Présentation générale",
+    "presentation-produit": "Présentation de produit",
+    "formation-module": "Formation par module",
+    "processus-metier": "Processus métier",
+    "projet-en-developpement": "Projet en développement",
+    "nouveaute": "Nouveauté"
+  },
+  "avertissements": [
+    "wallet : statut tiré de l'inventaire « disponible » (module wallet-local), le scénario déclare « pilote »",
+    "suite-pilote : statut tiré de l'inventaire « pilote » (module suite-batiment), le scénario déclare « projet en développement »"
+  ],
+  "videos": [
+    {
+      "id": "keydy-presentation",
+      "titre": "Keydy, présentation générale",
+      "sousTitre": "Des logiciels conçus à partir du travail de terrain",
+      "descriptionCourte": "Ce qu'est Keydy, d'où il vient, et comment le bureau et le terrain travaillent ensemble dans Keydy Techniques spéciales.",
+      "descriptionDetaillee": "Une présentation de Keydy par l'exemple : un appel de cliente, la fiche et les installations, le devis signé en ligne, le planning, le technicien sur sa tablette, le bon signé, la facture et l'envoi Peppol aux entreprises. La vidéo situe aussi les autres applications de Keydy Suite, qui sont en développement.",
+      "categorie": {
+        "id": "presentation-generale",
+        "libelle": "Présentation générale"
+      },
+      "logiciel": "Écosystème Keydy",
+      "modulePrincipal": "keydy-presentation",
+      "modules": [
+        {
+          "id": "keydy-presentation",
+          "nom": "Presentation generale de Keydy et de l'ecosysteme",
+          "logiciel": "Ecosysteme Keydy",
+          "statut": "disponible"
+        },
+        {
+          "id": "ts-clients-sites",
+          "nom": "Clients, contacts et sites (fiches, carte)",
+          "logiciel": "Keydy Techniques speciales (KeydyWeb)",
+          "statut": "disponible"
+        },
+        {
+          "id": "ts-devis",
+          "nom": "Devis (lignes composees, reprise de devis PDF, annexes, signature en ligne)",
+          "logiciel": "Keydy Techniques speciales (KeydyWeb)",
+          "statut": "disponible"
+        },
+        {
+          "id": "ts-calendrier-interventions",
+          "nom": "Calendrier, interventions et depannages",
+          "logiciel": "Keydy Techniques speciales (KeydyWeb)",
+          "statut": "disponible"
+        },
+        {
+          "id": "app-keydyapp",
+          "nom": "Application technicien : agenda, interventions, installations, photos, bons, devis terrain, mises en service, pointage, conges, messages, hors ligne",
+          "logiciel": "KeydyApp (Android)",
+          "statut": "disponible"
+        },
+        {
+          "id": "ts-factures",
+          "nom": "Facturation (acomptes, Ouvrir le mois, notes de credit, bons de livraison)",
+          "logiciel": "Keydy Techniques speciales (KeydyWeb)",
+          "statut": "disponible"
+        },
+        {
+          "id": "ts-peppol",
+          "nom": "Facturation electronique Peppol (envoi et reception)",
+          "logiciel": "Keydy Techniques speciales (KeydyWeb)",
+          "statut": "disponible"
+        },
+        {
+          "id": "suite-presentation",
+          "nom": "Presentation de Keydy Suite (Techniques speciales + trois SaaS pilotes)",
+          "logiciel": "Keydy Suite",
+          "statut": "pilote"
+        }
+      ],
+      "public": "Entreprises de chauffage, sanitaire, HVAC et électricité qui découvrent Keydy",
+      "motsCles": [
+        "Keydy",
+        "logiciel chauffagiste",
+        "ERP techniques spéciales",
+        "planning interventions",
+        "devis",
+        "facture Peppol",
+        "KeydyApp"
+      ],
+      "langue": "fr",
+      "locale": "fr-BE",
+      "versionLogiciel": "KeydyWeb REV 76600208 ; KeydyApp 2.3.106",
+      "duree": {
+        "secondes": 318,
+        "minutes": 5,
+        "estimee": true,
+        "statut": "estimée",
+        "source": "narration estimée à 140 mots/min"
+      },
+      "chapitres": [
+        {
+          "id": "intro",
+          "titre": "Introduction",
+          "debut": 0,
+          "fin": 33.4,
+          "estime": true
+        },
+        {
+          "id": "origine",
+          "titre": "D'où vient Keydy",
+          "debut": 33.4,
+          "fin": 69.8,
+          "estime": true
+        },
+        {
+          "id": "parcours",
+          "titre": "Un dossier, du premier appel à la facture",
+          "debut": 69.8,
+          "fin": 248.6,
+          "estime": true
+        },
+        {
+          "id": "suite",
+          "titre": "Keydy Suite et les projets en développement",
+          "debut": 248.6,
+          "fin": 285.2,
+          "estime": true
+        },
+        {
+          "id": "conclusion",
+          "titre": "Conclusion",
+          "debut": 285.2,
+          "fin": 318.1,
+          "estime": true
+        }
+      ],
+      "statutProduit": "disponible",
+      "contientPilote": true,
+      "contientProjetEnDeveloppement": false,
+      "statutVideo": "en préparation",
+      "validation": {
+        "editoriale": "brouillon",
+        "technique": "non-produit"
+      },
+      "video": null,
+      "miniature": null,
+      "sousTitres": null,
+      "pisteChapitres": null,
+      "transcription": null
+    },
+    {
+      "id": "ts-tableau-de-bord",
+      "titre": "Le tableau de bord et la vue Aujourd'hui",
+      "sousTitre": "Keydy Techniques spéciales",
+      "descriptionCourte": "Ce que le tableau de bord montre selon votre rôle, comment le personnaliser, et à quoi sert la vue Aujourd'hui.",
+      "descriptionDetaillee": "Le tableau de bord est le premier écran après la connexion. La vidéo explique les indicateurs, les listes de travail (interventions à programmer, devis en attente de décision, factures en retard, stock en alerte), les raccourcis, la personnalisation et les différences selon le rôle. Elle montre ensuite la vue Aujourd'hui, pensée pour la première demi-heure de la journée.",
+      "categorie": {
+        "id": "formation-module",
+        "libelle": "Formation par module"
+      },
+      "logiciel": "Keydy Techniques spéciales (KeydyWeb)",
+      "modulePrincipal": "ts-tableau-de-bord",
+      "modules": [
+        {
+          "id": "ts-tableau-de-bord",
+          "nom": "Tableau de bord et Aujourd'hui",
+          "logiciel": "Keydy Techniques speciales (KeydyWeb)",
+          "statut": "disponible"
+        }
+      ],
+      "public": "Bureau, direction et chargés de projet qui démarrent leur journée dans Keydy",
+      "motsCles": [
+        "tableau de bord",
+        "indicateurs",
+        "interventions à programmer",
+        "devis en attente",
+        "factures en retard",
+        "Aujourd'hui",
+        "Keydy"
+      ],
+      "langue": "fr",
+      "locale": "fr-BE",
+      "versionLogiciel": "KeydyWeb REV 76600208",
+      "duree": {
+        "secondes": 328,
+        "minutes": 5,
+        "estimee": true,
+        "statut": "estimée",
+        "source": "narration estimée à 140 mots/min"
+      },
+      "chapitres": [
+        {
+          "id": "intro",
+          "titre": "Introduction",
+          "debut": 0,
+          "fin": 31.7,
+          "estime": true
+        },
+        {
+          "id": "lecture",
+          "titre": "Lire le tableau de bord",
+          "debut": 31.7,
+          "fin": 68.3,
+          "estime": true
+        },
+        {
+          "id": "listes",
+          "titre": "Les listes de travail",
+          "debut": 68.3,
+          "fin": 176,
+          "estime": true
+        },
+        {
+          "id": "roles",
+          "titre": "Selon votre rôle",
+          "debut": 176,
+          "fin": 218.6,
+          "estime": true
+        },
+        {
+          "id": "personnaliser",
+          "titre": "Personnaliser",
+          "debut": 218.6,
+          "fin": 251.9,
+          "estime": true
+        },
+        {
+          "id": "aujourdhui",
+          "titre": "La vue Aujourd'hui",
+          "debut": 251.9,
+          "fin": 297.3,
+          "estime": true
+        },
+        {
+          "id": "conclusion",
+          "titre": "Conclusion",
+          "debut": 297.3,
+          "fin": 328.4,
+          "estime": true
+        }
+      ],
+      "statutProduit": "disponible",
+      "contientPilote": false,
+      "contientProjetEnDeveloppement": false,
+      "statutVideo": "en préparation",
+      "validation": {
+        "editoriale": "brouillon",
+        "technique": "non-produit"
+      },
+      "video": null,
+      "miniature": null,
+      "sousTitres": null,
+      "pisteChapitres": null,
+      "transcription": null
+    },
+    {
+      "id": "ts-clients-sites",
+      "titre": "Clients, contacts et sites",
+      "sousTitre": "Keydy Techniques spéciales",
+      "descriptionCourte": "Créer une fiche client, distinguer le client de l'adresse d'intervention, suivre l'historique et gérer propriétaires et locataires.",
+      "descriptionDetaillee": "Dans Keydy, un client est la personne ou la société qui commande et qui paie ; un site est l'adresse où se trouvent les installations. La vidéo montre la recherche, la création d'un particulier et d'une société (avec reprise des données depuis le numéro de TVA et identifiant Peppol), les conditions commerciales, les sites, le temps de trajet, les locataires, l'Historique 360°, les notes de suivi, la consigne « ne plus intervenir » et la carte des sites.",
+      "categorie": {
+        "id": "formation-module",
+        "libelle": "Formation par module"
+      },
+      "logiciel": "Keydy Techniques spéciales (KeydyWeb)",
+      "modulePrincipal": "ts-clients-sites",
+      "modules": [
+        {
+          "id": "ts-clients-sites",
+          "nom": "Clients, contacts et sites (fiches, carte)",
+          "logiciel": "Keydy Techniques speciales (KeydyWeb)",
+          "statut": "disponible"
+        }
+      ],
+      "public": "Bureau et chargés de projet qui créent et tiennent à jour les fiches clients",
+      "motsCles": [
+        "fiche client",
+        "site d'intervention",
+        "adresse",
+        "locataire",
+        "propriétaire",
+        "historique client",
+        "carte des sites",
+        "Keydy"
+      ],
+      "langue": "fr",
+      "locale": "fr-BE",
+      "versionLogiciel": "KeydyWeb REV 76600208",
+      "duree": {
+        "secondes": 447,
+        "minutes": 7,
+        "estimee": true,
+        "statut": "estimée",
+        "source": "narration estimée à 140 mots/min"
+      },
+      "chapitres": [
+        {
+          "id": "intro",
+          "titre": "Introduction",
+          "debut": 0,
+          "fin": 32.1,
+          "estime": true
+        },
+        {
+          "id": "principe",
+          "titre": "Client et site : deux notions",
+          "debut": 32.1,
+          "fin": 70.5,
+          "estime": true
+        },
+        {
+          "id": "creation",
+          "titre": "Créer une fiche client",
+          "debut": 70.5,
+          "fin": 216.1,
+          "estime": true
+        },
+        {
+          "id": "sites",
+          "titre": "Les sites d'intervention",
+          "debut": 216.1,
+          "fin": 258.7,
+          "estime": true
+        },
+        {
+          "id": "suivi",
+          "titre": "Historique et notes de suivi",
+          "debut": 258.7,
+          "fin": 333.1,
+          "estime": true
+        },
+        {
+          "id": "cas",
+          "titre": "Cas particuliers",
+          "debut": 333.1,
+          "fin": 414.5,
+          "estime": true
+        },
+        {
+          "id": "conclusion",
+          "titre": "Conclusion",
+          "debut": 414.5,
+          "fin": 447,
+          "estime": true
+        }
+      ],
+      "statutProduit": "disponible",
+      "contientPilote": false,
+      "contientProjetEnDeveloppement": false,
+      "statutVideo": "en préparation",
+      "validation": {
+        "editoriale": "brouillon",
+        "technique": "non-produit"
+      },
+      "video": null,
+      "miniature": null,
+      "sousTitres": null,
+      "pisteChapitres": null,
+      "transcription": null
+    },
+    {
+      "id": "ts-installations",
+      "titre": "Les installations et leur historique",
+      "sousTitre": "Keydy Techniques spéciales",
+      "descriptionCourte": "Décrire une chaudière, un boiler ou une pompe à chaleur une fois pour toutes, et retrouver ses entretiens, ses photos et ses documents.",
+      "descriptionDetaillee": "Chaque site contient ses installations : générateurs, production d'eau chaude, ventilation, régulation, photovoltaïque, électricité. La vidéo montre la fiche d'une installation, ses onglets qui s'adaptent au type de matériel, les dates d'entretien qui alimentent les tournées, l'historique des interventions et des photos, les documents, et la liste commune des marques et modèles.",
+      "categorie": {
+        "id": "formation-module",
+        "libelle": "Formation par module"
+      },
+      "logiciel": "Keydy Techniques spéciales (KeydyWeb)",
+      "modulePrincipal": "ts-installations",
+      "modules": [
+        {
+          "id": "ts-installations",
+          "nom": "Installations, equipements, marques et modeles, historique photos",
+          "logiciel": "Keydy Techniques speciales (KeydyWeb)",
+          "statut": "disponible"
+        }
+      ],
+      "public": "Chargés de projet, bureau et techniciens qui décrivent le matériel des clients",
+      "motsCles": [
+        "installation chauffage",
+        "fiche chaudière",
+        "pompe à chaleur",
+        "boiler",
+        "historique interventions",
+        "photos",
+        "marques et modèles",
+        "Keydy"
+      ],
+      "langue": "fr",
+      "locale": "fr-BE",
+      "versionLogiciel": "KeydyWeb REV 76600208",
+      "duree": {
+        "secondes": 317,
+        "minutes": 5,
+        "estimee": true,
+        "statut": "estimée",
+        "source": "narration estimée à 140 mots/min"
+      },
+      "chapitres": [
+        {
+          "id": "intro",
+          "titre": "Introduction",
+          "debut": 0,
+          "fin": 32,
+          "estime": true
+        },
+        {
+          "id": "liste",
+          "titre": "Les installations d'un site",
+          "debut": 32,
+          "fin": 70.6,
+          "estime": true
+        },
+        {
+          "id": "fiche",
+          "titre": "Créer une installation",
+          "debut": 70.6,
+          "fin": 146.4,
+          "estime": true
+        },
+        {
+          "id": "entretien",
+          "titre": "Dates d'entretien",
+          "debut": 146.4,
+          "fin": 182.5,
+          "estime": true
+        },
+        {
+          "id": "historique",
+          "titre": "Historique, photos et documents",
+          "debut": 182.5,
+          "fin": 246.4,
+          "estime": true
+        },
+        {
+          "id": "references",
+          "titre": "Marques et modèles",
+          "debut": 246.4,
+          "fin": 291.4,
+          "estime": true
+        },
+        {
+          "id": "conclusion",
+          "titre": "Conclusion",
+          "debut": 291.4,
+          "fin": 317.4,
+          "estime": true
+        }
+      ],
+      "statutProduit": "disponible",
+      "contientPilote": false,
+      "contientProjetEnDeveloppement": false,
+      "statutVideo": "en préparation",
+      "validation": {
+        "editoriale": "brouillon",
+        "technique": "non-produit"
+      },
+      "video": null,
+      "miniature": null,
+      "sousTitres": null,
+      "pisteChapitres": null,
+      "transcription": null
+    },
+    {
+      "id": "ts-devis",
+      "titre": "Préparer, envoyer et faire signer un devis",
+      "sousTitre": "Keydy Techniques spéciales",
+      "descriptionCourte": "Du retour de visite au devis signé en ligne : lignes du catalogue, lignes composées, main-d'œuvre, contrôles avant envoi, signature et acompte.",
+      "descriptionDetaillee": "La vidéo suit un devis de remplacement de chaudière en trois étapes : informations client, articles, envoi. Elle montre le catalogue, les lignes composées, la main-d'œuvre, les onglets du devis, les textes d'introduction et de conclusion, la vérification avant envoi, le PDF client et le PDF chantier sans prix, le lien de signature en ligne, le suivi et la relance du client, l'acompte et la conversion en facture. Elle montre aussi la création d'un devis à partir d'un ancien devis PDF.",
+      "categorie": {
+        "id": "formation-module",
+        "libelle": "Formation par module"
+      },
+      "logiciel": "Keydy Techniques spéciales (KeydyWeb)",
+      "modulePrincipal": "ts-devis",
+      "modules": [
+        {
+          "id": "ts-devis",
+          "nom": "Devis (lignes composees, reprise de devis PDF, annexes, signature en ligne)",
+          "logiciel": "Keydy Techniques speciales (KeydyWeb)",
+          "statut": "disponible"
+        }
+      ],
+      "public": "Chargés de projet et deviseurs",
+      "motsCles": [
+        "devis chauffagiste",
+        "devis en ligne",
+        "signature électronique devis",
+        "ligne composée",
+        "catalogue articles",
+        "acompte",
+        "relance devis",
+        "Keydy"
+      ],
+      "langue": "fr",
+      "locale": "fr-BE",
+      "versionLogiciel": "KeydyWeb REV 76600208",
+      "duree": {
+        "secondes": 512,
+        "minutes": 9,
+        "estimee": true,
+        "statut": "estimée",
+        "source": "narration estimée à 140 mots/min"
+      },
+      "chapitres": [
+        {
+          "id": "intro",
+          "titre": "Introduction",
+          "debut": 0,
+          "fin": 30,
+          "estime": true
+        },
+        {
+          "id": "liste",
+          "titre": "La liste des devis",
+          "debut": 30,
+          "fin": 69.8,
+          "estime": true
+        },
+        {
+          "id": "infos",
+          "titre": "Étape 1 : informations client",
+          "debut": 69.8,
+          "fin": 123,
+          "estime": true
+        },
+        {
+          "id": "articles",
+          "titre": "Étape 2 : les lignes du devis",
+          "debut": 123,
+          "fin": 266.1,
+          "estime": true
+        },
+        {
+          "id": "envoi",
+          "titre": "Étape 3 : vérifier et envoyer",
+          "debut": 266.1,
+          "fin": 305.5,
+          "estime": true
+        },
+        {
+          "id": "signature",
+          "titre": "La signature en ligne",
+          "debut": 305.5,
+          "fin": 357.2,
+          "estime": true
+        },
+        {
+          "id": "suite",
+          "titre": "Relance, acompte et facture",
+          "debut": 357.2,
+          "fin": 443.6,
+          "estime": true
+        },
+        {
+          "id": "reprise",
+          "titre": "Partir d'un ancien devis PDF",
+          "debut": 443.6,
+          "fin": 482.7,
+          "estime": true
+        },
+        {
+          "id": "conclusion",
+          "titre": "Conclusion",
+          "debut": 482.7,
+          "fin": 512.2,
+          "estime": true
+        }
+      ],
+      "statutProduit": "disponible",
+      "contientPilote": false,
+      "contientProjetEnDeveloppement": false,
+      "statutVideo": "en préparation",
+      "validation": {
+        "editoriale": "brouillon",
+        "technique": "non-produit"
+      },
+      "video": null,
+      "miniature": null,
+      "sousTitres": null,
+      "pisteChapitres": null,
+      "transcription": null
+    },
+    {
+      "id": "ts-calendrier-interventions",
+      "titre": "Calendrier, interventions et dépannages",
+      "sousTitre": "Keydy Techniques spéciales",
+      "descriptionCourte": "De l'appel pour une panne à l'intervention clôturée : demande, planification dans le calendrier, suivi des pièces et des travaux à prévoir, facturation.",
+      "descriptionDetaillee": "La vidéo suit une panne d'eau chaude. Le bureau encode la demande, la planifie dans le calendrier (types d'intervention, technicien principal et techniciens supplémentaires, contrôle des conflits, créneau libre proposé), puis suit l'intervention dans la liste : pièces à commander, travaux et devis à prévoir, remarque de facturation, clôture et facture groupée.",
+      "categorie": {
+        "id": "processus-metier",
+        "libelle": "Processus métier"
+      },
+      "logiciel": "Keydy Techniques spéciales (KeydyWeb)",
+      "modulePrincipal": "ts-calendrier-interventions",
+      "modules": [
+        {
+          "id": "ts-calendrier-interventions",
+          "nom": "Calendrier, interventions et depannages",
+          "logiciel": "Keydy Techniques speciales (KeydyWeb)",
+          "statut": "disponible"
+        }
+      ],
+      "public": "Bureau, planificateurs et responsables techniques",
+      "motsCles": [
+        "planning techniciens",
+        "calendrier interventions",
+        "dépannage chauffage",
+        "gestion des interventions",
+        "pièces à commander",
+        "facture groupée",
+        "Keydy"
+      ],
+      "langue": "fr",
+      "locale": "fr-BE",
+      "versionLogiciel": "KeydyWeb REV 76600208",
+      "duree": {
+        "secondes": 369,
+        "minutes": 6,
+        "estimee": true,
+        "statut": "estimée",
+        "source": "narration estimée à 140 mots/min"
+      },
+      "chapitres": [
+        {
+          "id": "intro",
+          "titre": "Introduction",
+          "debut": 0,
+          "fin": 32.1,
+          "estime": true
+        },
+        {
+          "id": "calendrier",
+          "titre": "Lire le calendrier",
+          "debut": 32.1,
+          "fin": 73.3,
+          "estime": true
+        },
+        {
+          "id": "demande",
+          "titre": "Encoder la demande",
+          "debut": 73.3,
+          "fin": 115.5,
+          "estime": true
+        },
+        {
+          "id": "planifier",
+          "titre": "Planifier le rendez-vous",
+          "debut": 115.5,
+          "fin": 249.5,
+          "estime": true
+        },
+        {
+          "id": "suivi",
+          "titre": "Suivre l'intervention",
+          "debut": 249.5,
+          "fin": 293.3,
+          "estime": true
+        },
+        {
+          "id": "cloture",
+          "titre": "Clôture et facturation",
+          "debut": 293.3,
+          "fin": 337.4,
+          "estime": true
+        },
+        {
+          "id": "conclusion",
+          "titre": "Conclusion",
+          "debut": 337.4,
+          "fin": 368.6,
+          "estime": true
+        }
+      ],
+      "statutProduit": "disponible",
+      "contientPilote": false,
+      "contientProjetEnDeveloppement": false,
+      "statutVideo": "en préparation",
+      "validation": {
+        "editoriale": "brouillon",
+        "technique": "non-produit"
+      },
+      "video": null,
+      "miniature": null,
+      "sousTitres": null,
+      "pisteChapitres": null,
+      "transcription": null
+    },
+    {
+      "id": "ts-tournees-entretien",
+      "titre": "Les tournées d'entretien",
+      "sousTitre": "Keydy Techniques spéciales",
+      "descriptionCourte": "Repérer les appareils à entretenir, les regrouper par commune, planifier les rendez-vous et laisser l'attestation mettre les dates à jour.",
+      "descriptionDetaillee": "Les entretiens annuels représentent des centaines de rendez-vous par an. La vidéo montre la liste des tournées d'entretien : alertes en retard et sous trente jours, filtres par code postal et par combustible, rendez-vous déjà planifiés. Elle montre ensuite la planification depuis le site, l'entretien sur la tablette avec l'attestation, et la mise à jour automatique des dates d'entretien.",
+      "categorie": {
+        "id": "processus-metier",
+        "libelle": "Processus métier"
+      },
+      "logiciel": "Keydy Techniques spéciales (KeydyWeb)",
+      "modulePrincipal": "ts-tournees-entretien",
+      "modules": [
+        {
+          "id": "ts-tournees-entretien",
+          "nom": "Tournees d'entretien",
+          "logiciel": "Keydy Techniques speciales (KeydyWeb)",
+          "statut": "disponible"
+        },
+        {
+          "id": "ts-calendrier-interventions",
+          "nom": "Calendrier, interventions et depannages",
+          "logiciel": "Keydy Techniques speciales (KeydyWeb)",
+          "statut": "disponible"
+        },
+        {
+          "id": "app-keydyapp",
+          "nom": "Application technicien : agenda, interventions, installations, photos, bons, devis terrain, mises en service, pointage, conges, messages, hors ligne",
+          "logiciel": "KeydyApp (Android)",
+          "statut": "disponible"
+        }
+      ],
+      "public": "Bureau et responsables du service après-vente qui organisent les entretiens annuels",
+      "motsCles": [
+        "entretien chaudière",
+        "tournée d'entretien",
+        "entretien annuel",
+        "attestation d'entretien",
+        "planning entretien",
+        "Keydy"
+      ],
+      "langue": "fr",
+      "locale": "fr-BE",
+      "versionLogiciel": "KeydyWeb REV 76600208 ; KeydyApp 2.3.106",
+      "duree": {
+        "secondes": 272,
+        "minutes": 5,
+        "estimee": true,
+        "statut": "estimée",
+        "source": "narration estimée à 140 mots/min"
+      },
+      "chapitres": [
+        {
+          "id": "intro",
+          "titre": "Introduction",
+          "debut": 0,
+          "fin": 32,
+          "estime": true
+        },
+        {
+          "id": "liste",
+          "titre": "La liste des entretiens",
+          "debut": 32,
+          "fin": 122.6,
+          "estime": true
+        },
+        {
+          "id": "regrouper",
+          "titre": "Regrouper une tournée",
+          "debut": 122.6,
+          "fin": 161.4,
+          "estime": true
+        },
+        {
+          "id": "planifier",
+          "titre": "Planifier les rendez-vous",
+          "debut": 161.4,
+          "fin": 200.3,
+          "estime": true
+        },
+        {
+          "id": "terrain",
+          "titre": "L'entretien sur place",
+          "debut": 200.3,
+          "fin": 238.8,
+          "estime": true
+        },
+        {
+          "id": "conclusion",
+          "titre": "Conclusion",
+          "debut": 238.8,
+          "fin": 271.5,
+          "estime": true
+        }
+      ],
+      "statutProduit": "disponible",
+      "contientPilote": false,
+      "contientProjetEnDeveloppement": false,
+      "statutVideo": "en préparation",
+      "validation": {
+        "editoriale": "brouillon",
+        "technique": "non-produit"
+      },
+      "video": null,
+      "miniature": null,
+      "sousTitres": null,
+      "pisteChapitres": null,
+      "transcription": null
+    },
+    {
+      "id": "ts-factures",
+      "titre": "La facturation",
+      "sousTitre": "Keydy Techniques spéciales",
+      "descriptionCourte": "Créer, valider, envoyer et suivre une facture : acomptes, paiements, relances, notes de crédit et export comptable.",
+      "descriptionDetaillee": "La vidéo part d'un devis signé et d'interventions terminées pour arriver à des factures payées. Elle montre la liste et ses statuts, la fiche d'une facture (échéance, communication structurée, mode de paiement, lignes), la validation qui verrouille la facture, l'envoi du PDF, l'enregistrement des paiements (y compris groupés), les relances, la note de crédit, les bons de livraison et l'export vers la comptabilité.",
+      "categorie": {
+        "id": "formation-module",
+        "libelle": "Formation par module"
+      },
+      "logiciel": "Keydy Techniques spéciales (KeydyWeb)",
+      "modulePrincipal": "ts-factures",
+      "modules": [
+        {
+          "id": "ts-factures",
+          "nom": "Facturation (acomptes, Ouvrir le mois, notes de credit, bons de livraison)",
+          "logiciel": "Keydy Techniques speciales (KeydyWeb)",
+          "statut": "disponible"
+        }
+      ],
+      "public": "Bureau, comptabilité et direction",
+      "motsCles": [
+        "facturation chauffagiste",
+        "facture acompte",
+        "communication structurée",
+        "relance facture impayée",
+        "note de crédit",
+        "paiement",
+        "Keydy"
+      ],
+      "langue": "fr",
+      "locale": "fr-BE",
+      "versionLogiciel": "KeydyWeb REV 76600208",
+      "duree": {
+        "secondes": 389,
+        "minutes": 6,
+        "estimee": true,
+        "statut": "estimée",
+        "source": "narration estimée à 140 mots/min"
+      },
+      "chapitres": [
+        {
+          "id": "intro",
+          "titre": "Introduction",
+          "debut": 0,
+          "fin": 31.7,
+          "estime": true
+        },
+        {
+          "id": "liste",
+          "titre": "La liste des factures",
+          "debut": 31.7,
+          "fin": 87.3,
+          "estime": true
+        },
+        {
+          "id": "creer",
+          "titre": "Créer une facture",
+          "debut": 87.3,
+          "fin": 182.5,
+          "estime": true
+        },
+        {
+          "id": "valider",
+          "titre": "Valider et envoyer",
+          "debut": 182.5,
+          "fin": 227.2,
+          "estime": true
+        },
+        {
+          "id": "paiements",
+          "titre": "Paiements et relances",
+          "debut": 227.2,
+          "fin": 302.3,
+          "estime": true
+        },
+        {
+          "id": "corriger",
+          "titre": "Corriger : note de crédit",
+          "debut": 302.3,
+          "fin": 332.9,
+          "estime": true
+        },
+        {
+          "id": "compta",
+          "titre": "Bons de livraison et comptabilité",
+          "debut": 332.9,
+          "fin": 358.9,
+          "estime": true
+        },
+        {
+          "id": "conclusion",
+          "titre": "Conclusion",
+          "debut": 358.9,
+          "fin": 388.7,
+          "estime": true
+        }
+      ],
+      "statutProduit": "disponible",
+      "contientPilote": false,
+      "contientProjetEnDeveloppement": false,
+      "statutVideo": "en préparation",
+      "validation": {
+        "editoriale": "brouillon",
+        "technique": "non-produit"
+      },
+      "video": null,
+      "miniature": null,
+      "sousTitres": null,
+      "pisteChapitres": null,
+      "transcription": null
+    },
+    {
+      "id": "ts-peppol",
+      "titre": "La facturation électronique Peppol",
+      "sousTitre": "Keydy Techniques spéciales",
+      "descriptionCourte": "Envoyer une facture à une entreprise par le réseau Peppol, suivre son statut, et recevoir les factures de ses fournisseurs dans Keydy.",
+      "descriptionDetaillee": "La vidéo explique ce qu'est Peppol en termes simples, puis montre la configuration (identifiant de l'entreprise, prestataire e-invoice.be), l'identifiant Peppol des clients, l'envoi d'une facture, les statuts d'envoi et leurs garde-fous contre les doubles envois, le fichier UBL, et la réception des factures d'achat, qui arrivent à valider dans Keydy.",
+      "categorie": {
+        "id": "formation-module",
+        "libelle": "Formation par module"
+      },
+      "logiciel": "Keydy Techniques spéciales (KeydyWeb)",
+      "modulePrincipal": "ts-peppol",
+      "modules": [
+        {
+          "id": "ts-peppol",
+          "nom": "Facturation electronique Peppol (envoi et reception)",
+          "logiciel": "Keydy Techniques speciales (KeydyWeb)",
+          "statut": "disponible"
+        }
+      ],
+      "public": "Bureau, comptabilité et dirigeants d'entreprises techniques qui facturent d'autres entreprises",
+      "motsCles": [
+        "Peppol",
+        "facture électronique",
+        "e-facturation Belgique",
+        "UBL",
+        "e-invoice.be",
+        "factures d'achat",
+        "Keydy"
+      ],
+      "langue": "fr",
+      "locale": "fr-BE",
+      "versionLogiciel": "KeydyWeb REV 76600208",
+      "duree": {
+        "secondes": 277,
+        "minutes": 5,
+        "estimee": true,
+        "statut": "estimée",
+        "source": "narration estimée à 140 mots/min"
+      },
+      "chapitres": [
+        {
+          "id": "intro",
+          "titre": "Introduction",
+          "debut": 0,
+          "fin": 25,
+          "estime": true
+        },
+        {
+          "id": "principe",
+          "titre": "Peppol en deux minutes",
+          "debut": 25,
+          "fin": 70.6,
+          "estime": true
+        },
+        {
+          "id": "preparation",
+          "titre": "Préparer l'entreprise et les clients",
+          "debut": 70.6,
+          "fin": 109.1,
+          "estime": true
+        },
+        {
+          "id": "envoi",
+          "titre": "Envoyer une facture",
+          "debut": 109.1,
+          "fin": 144.2,
+          "estime": true
+        },
+        {
+          "id": "statuts",
+          "titre": "Suivre les envois",
+          "debut": 144.2,
+          "fin": 202,
+          "estime": true
+        },
+        {
+          "id": "reception",
+          "titre": "Recevoir les factures d'achat",
+          "debut": 202,
+          "fin": 246.7,
+          "estime": true
+        },
+        {
+          "id": "conclusion",
+          "titre": "Conclusion",
+          "debut": 246.7,
+          "fin": 276.6,
+          "estime": true
+        }
+      ],
+      "statutProduit": "disponible",
+      "contientPilote": false,
+      "contientProjetEnDeveloppement": false,
+      "statutVideo": "en préparation",
+      "validation": {
+        "editoriale": "brouillon",
+        "technique": "non-produit"
+      },
+      "video": null,
+      "miniature": null,
+      "sousTitres": null,
+      "pisteChapitres": null,
+      "transcription": null
+    },
+    {
+      "id": "ts-chantiers",
+      "titre": "Les chantiers : marché, avenants et états d'avancement",
+      "sousTitre": "Keydy Techniques spéciales",
+      "descriptionCourte": "Suivre un chantier de plusieurs semaines : marché en lots, commandes, bons terrain, avenants, états d'avancement, factures et rentabilité.",
+      "descriptionDetaillee": "Un remplacement de chaudière mazout par une pompe à chaleur se facture rarement en une fois. La vidéo montre la création d'un chantier depuis un devis accepté, le marché organisé en lots, le suivi des commandes, les bons terrain signés sur la tablette, les avenants, les états d'avancement et leur facturation avec déduction de l'acompte, la clôture, la rentabilité et la timeline.",
+      "categorie": {
+        "id": "processus-metier",
+        "libelle": "Processus métier"
+      },
+      "logiciel": "Keydy Techniques spéciales (KeydyWeb)",
+      "modulePrincipal": "ts-chantiers",
+      "modules": [
+        {
+          "id": "ts-chantiers",
+          "nom": "Chantiers (etats d'avancement, avenants, rentabilite, carte)",
+          "logiciel": "Keydy Techniques speciales (KeydyWeb)",
+          "statut": "disponible"
+        },
+        {
+          "id": "ts-bons-terrain",
+          "nom": "Bons terrain signes",
+          "logiciel": "Keydy Techniques speciales (KeydyWeb)",
+          "statut": "disponible"
+        },
+        {
+          "id": "app-keydyapp",
+          "nom": "Application technicien : agenda, interventions, installations, photos, bons, devis terrain, mises en service, pointage, conges, messages, hors ligne",
+          "logiciel": "KeydyApp (Android)",
+          "statut": "disponible"
+        }
+      ],
+      "public": "Chargés de projet, conducteurs de travaux, bureau et direction",
+      "motsCles": [
+        "gestion de chantier",
+        "état d'avancement",
+        "avenant",
+        "marché",
+        "lots",
+        "bon terrain",
+        "rentabilité chantier",
+        "Keydy"
+      ],
+      "langue": "fr",
+      "locale": "fr-BE",
+      "versionLogiciel": "KeydyWeb REV 76600208 ; KeydyApp 2.3.106",
+      "duree": {
+        "secondes": 391,
+        "minutes": 7,
+        "estimee": true,
+        "statut": "estimée",
+        "source": "narration estimée à 140 mots/min"
+      },
+      "chapitres": [
+        {
+          "id": "intro",
+          "titre": "Introduction",
+          "debut": 0,
+          "fin": 38,
+          "estime": true
+        },
+        {
+          "id": "creer",
+          "titre": "Ouvrir un chantier",
+          "debut": 38,
+          "fin": 82.5,
+          "estime": true
+        },
+        {
+          "id": "marche",
+          "titre": "Le marché et ses lots",
+          "debut": 82.5,
+          "fin": 158.7,
+          "estime": true
+        },
+        {
+          "id": "terrain",
+          "titre": "Commandes et bons terrain",
+          "debut": 158.7,
+          "fin": 228.6,
+          "estime": true
+        },
+        {
+          "id": "avenants",
+          "titre": "Les avenants",
+          "debut": 228.6,
+          "fin": 271.6,
+          "estime": true
+        },
+        {
+          "id": "etats",
+          "titre": "Les états d'avancement",
+          "debut": 271.6,
+          "fin": 318,
+          "estime": true
+        },
+        {
+          "id": "bilan",
+          "titre": "Clôture, rentabilité et historique",
+          "debut": 318,
+          "fin": 357.4,
+          "estime": true
+        },
+        {
+          "id": "conclusion",
+          "titre": "Conclusion",
+          "debut": 357.4,
+          "fin": 390.5,
+          "estime": true
+        }
+      ],
+      "statutProduit": "disponible",
+      "contientPilote": false,
+      "contientProjetEnDeveloppement": false,
+      "statutVideo": "en préparation",
+      "validation": {
+        "editoriale": "brouillon",
+        "technique": "non-produit"
+      },
+      "video": null,
+      "miniature": null,
+      "sousTitres": null,
+      "pisteChapitres": null,
+      "transcription": null
+    },
+    {
+      "id": "app-keydyapp",
+      "titre": "KeydyApp, l'application des techniciens",
+      "sousTitre": "Android, avec ou sans réseau",
+      "descriptionCourte": "La journée d'un technicien avec KeydyApp : planning, fiche d'intervention, photos, mesures, attestations, rapport signé, pointage, et travail hors réseau.",
+      "descriptionDetaillee": "KeydyApp est l'application Android reliée à Keydy Techniques spéciales. La vidéo suit Julien sur une journée : connexion, planning du jour, préparation de l'intervention (adresse, historique, installation), arrivée, photos, articles posés, mesures de combustion et import Testo, attestations, rapport, travaux et pièces à prévoir, signature du client et clôture. Elle montre aussi le pointage, les heures et les congés, la messagerie, les chantiers et bons terrain, et ce qui se passe quand le réseau manque.",
+      "categorie": {
+        "id": "presentation-produit",
+        "libelle": "Présentation de produit"
+      },
+      "logiciel": "KeydyApp (Android)",
+      "modulePrincipal": "app-keydyapp",
+      "modules": [
+        {
+          "id": "app-keydyapp",
+          "nom": "Application technicien : agenda, interventions, installations, photos, bons, devis terrain, mises en service, pointage, conges, messages, hors ligne",
+          "logiciel": "KeydyApp (Android)",
+          "statut": "disponible"
+        },
+        {
+          "id": "ts-bons-terrain",
+          "nom": "Bons terrain signes",
+          "logiciel": "Keydy Techniques speciales (KeydyWeb)",
+          "statut": "disponible"
+        }
+      ],
+      "public": "Techniciens, chefs d'équipe, et responsables qui équipent leurs équipes de tablettes",
+      "motsCles": [
+        "application technicien",
+        "tablette chauffagiste",
+        "rapport d'intervention",
+        "attestation entretien",
+        "mode hors ligne",
+        "pointage",
+        "KeydyApp",
+        "Keydy"
+      ],
+      "langue": "fr",
+      "locale": "fr-BE",
+      "versionLogiciel": "KeydyApp 2.3.106 ; KeydyWeb REV 76600208",
+      "duree": {
+        "secondes": 466,
+        "minutes": 8,
+        "estimee": true,
+        "statut": "estimée",
+        "source": "narration estimée à 140 mots/min"
+      },
+      "chapitres": [
+        {
+          "id": "intro",
+          "titre": "Introduction",
+          "debut": 0,
+          "fin": 37.5,
+          "estime": true
+        },
+        {
+          "id": "journee",
+          "titre": "Le planning du jour",
+          "debut": 37.5,
+          "fin": 75,
+          "estime": true
+        },
+        {
+          "id": "preparer",
+          "titre": "Préparer l'intervention",
+          "debut": 75,
+          "fin": 115.9,
+          "estime": true
+        },
+        {
+          "id": "surplace",
+          "titre": "Sur place",
+          "debut": 115.9,
+          "fin": 187.1,
+          "estime": true
+        },
+        {
+          "id": "documents",
+          "titre": "Mesures et attestations",
+          "debut": 187.1,
+          "fin": 232.8,
+          "estime": true
+        },
+        {
+          "id": "cloture",
+          "titre": "Rapport, signature et clôture",
+          "debut": 232.8,
+          "fin": 308.8,
+          "estime": true
+        },
+        {
+          "id": "horsreseau",
+          "titre": "Sans réseau",
+          "debut": 308.8,
+          "fin": 346.8,
+          "estime": true
+        },
+        {
+          "id": "chantier",
+          "titre": "Chantiers et bons terrain",
+          "debut": 346.8,
+          "fin": 382.1,
+          "estime": true
+        },
+        {
+          "id": "personnel",
+          "titre": "Pointage, heures et messages",
+          "debut": 382.1,
+          "fin": 429.8,
+          "estime": true
+        },
+        {
+          "id": "conclusion",
+          "titre": "Conclusion",
+          "debut": 429.8,
+          "fin": 465.5,
+          "estime": true
+        }
+      ],
+      "statutProduit": "disponible",
+      "contientPilote": false,
+      "contientProjetEnDeveloppement": false,
+      "statutVideo": "en préparation",
+      "validation": {
+        "editoriale": "brouillon",
+        "technique": "non-produit"
+      },
+      "video": null,
+      "miniature": null,
+      "sousTitres": null,
+      "pisteChapitres": null,
+      "transcription": null
+    },
+    {
+      "id": "suite-presentation",
+      "titre": "Keydy Suite : quatre métiers, des projets en commun",
+      "sousTitre": "Présentation de l'ensemble et des applications en développement",
+      "descriptionCourte": "Ce qu'est Keydy Suite : une application disponible pour les entreprises techniques, et trois applications en développement pour le bâtiment, les études et la promotion.",
+      "descriptionDetaillee": "Keydy Suite réunit quatre applications métier. Keydy Techniques spéciales est disponible ; Bâtiment, Études & Architecture et Promotion sont en développement, sur une fondation pilote. La vidéo explique le rôle de chacune, les principes de collaboration entre partenaires d'un même projet (publications choisies, mandats séparés, avancements traçables), et ce qui reste à réaliser. Aucune date ni aucun tarif n'est annoncé pour les applications en développement. La présentation complète de Techniques spéciales est l'ensemble des vidéos de modules.",
+      "categorie": {
+        "id": "presentation-produit",
+        "libelle": "Présentation de produit"
+      },
+      "logiciel": "Keydy Suite",
+      "modulePrincipal": "suite-presentation",
+      "modules": [
+        {
+          "id": "suite-presentation",
+          "nom": "Presentation de Keydy Suite (Techniques speciales + trois SaaS pilotes)",
+          "logiciel": "Keydy Suite",
+          "statut": "pilote"
+        },
+        {
+          "id": "ts-clients-sites",
+          "nom": "Clients, contacts et sites (fiches, carte)",
+          "logiciel": "Keydy Techniques speciales (KeydyWeb)",
+          "statut": "disponible"
+        },
+        {
+          "id": "ts-devis",
+          "nom": "Devis (lignes composees, reprise de devis PDF, annexes, signature en ligne)",
+          "logiciel": "Keydy Techniques speciales (KeydyWeb)",
+          "statut": "disponible"
+        },
+        {
+          "id": "ts-calendrier-interventions",
+          "nom": "Calendrier, interventions et depannages",
+          "logiciel": "Keydy Techniques speciales (KeydyWeb)",
+          "statut": "disponible"
+        },
+        {
+          "id": "ts-factures",
+          "nom": "Facturation (acomptes, Ouvrir le mois, notes de credit, bons de livraison)",
+          "logiciel": "Keydy Techniques speciales (KeydyWeb)",
+          "statut": "disponible"
+        },
+        {
+          "id": "app-keydyapp",
+          "nom": "Application technicien : agenda, interventions, installations, photos, bons, devis terrain, mises en service, pointage, conges, messages, hors ligne",
+          "logiciel": "KeydyApp (Android)",
+          "statut": "disponible"
+        }
+      ],
+      "public": "Entreprises techniques, entreprises du bâtiment, bureaux d'études, architectes et promoteurs qui veulent comprendre l'ensemble Keydy Suite",
+      "motsCles": [
+        "Keydy Suite",
+        "logiciel bâtiment",
+        "bureau d'études",
+        "promotion immobilière",
+        "collaboration chantier",
+        "projet partagé",
+        "Keydy"
+      ],
+      "langue": "fr",
+      "locale": "fr-BE",
+      "versionLogiciel": "Site keydy.be (page Keydy Suite) ; KeydyWeb REV 76600208",
+      "duree": {
+        "secondes": 276,
+        "minutes": 5,
+        "estimee": true,
+        "statut": "estimée",
+        "source": "narration estimée à 140 mots/min"
+      },
+      "chapitres": [
+        {
+          "id": "intro",
+          "titre": "Introduction",
+          "debut": 0,
+          "fin": 33.5,
+          "estime": true
+        },
+        {
+          "id": "ts",
+          "titre": "Keydy Techniques spéciales, disponible",
+          "debut": 33.5,
+          "fin": 67,
+          "estime": true
+        },
+        {
+          "id": "dev",
+          "titre": "Trois applications en développement",
+          "debut": 67,
+          "fin": 128.5,
+          "estime": true
+        },
+        {
+          "id": "collaboration",
+          "titre": "Collaborer autour d'un projet",
+          "debut": 128.5,
+          "fin": 192.4,
+          "estime": true
+        },
+        {
+          "id": "disponibilite",
+          "titre": "Où en est le projet",
+          "debut": 192.4,
+          "fin": 230.3,
+          "estime": true
+        },
+        {
+          "id": "conclusion",
+          "titre": "Conclusion",
+          "debut": 230.3,
+          "fin": 275.7,
+          "estime": true
+        }
+      ],
+      "statutProduit": "pilote",
+      "contientPilote": true,
+      "contientProjetEnDeveloppement": false,
+      "statutVideo": "en préparation",
+      "validation": {
+        "editoriale": "brouillon",
+        "technique": "non-produit"
+      },
+      "video": null,
+      "miniature": null,
+      "sousTitres": null,
+      "pisteChapitres": null,
+      "transcription": null
+    },
+    {
+      "id": "wallet",
+      "titre": "Keydy Wallet : votre budget, vos crédits, vos projets",
+      "sousTitre": "Wallet Local sur Android, et la version Cloud en préparation",
+      "descriptionCourte": "Keydy Wallet pour les finances personnelles : comptes, budgets, crédits et simulations. Wallet Local fonctionne hors connexion ; Cloud et l'espace Famille sont en préparation.",
+      "descriptionDetaillee": "Keydy Wallet est une application de finances personnelles, indépendante de Keydy Suite. La vidéo montre Wallet Local sur une tablette Android : comptes et opérations, virements entre comptes, catégories, statistiques du mois, budgets, crédits en cours et simulation d'un projet. Elle présente ensuite, sous la mention « Projet en développement », la version Cloud (portail Web synchronisé, imports, documents privés) et l'espace Famille, puis ce qui reste à faire. Toutes les données sont fictives. Une simulation n'est jamais une offre de crédit.",
+      "categorie": {
+        "id": "presentation-produit",
+        "libelle": "Présentation de produit"
+      },
+      "logiciel": "Keydy Wallet",
+      "modulePrincipal": "wallet-local",
+      "modules": [
+        {
+          "id": "wallet-local",
+          "nom": "Wallet Local (Android, hors ligne apres activation) : comptes et operations, virements, categories, statistiques, budgets, credits et projets, sauvegarde",
+          "logiciel": "Keydy Wallet",
+          "statut": "disponible"
+        },
+        {
+          "id": "wallet-cloud",
+          "nom": "Wallet Cloud (Web + Android synchronises) : portail Web, imports d'historique, budgets par categorie mensuels/annuels, simulation de financement, documents prives, abonnement Personnel",
+          "logiciel": "Keydy Wallet",
+          "statut": "pilote"
+        },
+        {
+          "id": "wallet-famille",
+          "nom": "Espace Famille (Cloud) : depenses communes, invites, droits de lecture ou de modification",
+          "logiciel": "Keydy Wallet",
+          "statut": "pilote"
+        },
+        {
+          "id": "wallet-a-venir",
+          "nom": "Lecture des tickets et extraits (OCR) avec verification, lien piece/operation, cours de marche historiques",
+          "logiciel": "Keydy Wallet",
+          "statut": "projet en développement"
+        }
+      ],
+      "public": "Particuliers et familles qui veulent suivre leurs comptes, leur budget et l'effet d'un crédit sur leur budget",
+      "motsCles": [
+        "budget personnel",
+        "gestion des comptes",
+        "simulation de crédit",
+        "budget familial",
+        "application Android hors ligne",
+        "Keydy Wallet",
+        "Keydy"
+      ],
+      "langue": "fr",
+      "locale": "fr-BE",
+      "versionLogiciel": "Keydy Wallet 0.17 (branche develop/wallet-0.17, révision 9e8cd02) ; Wallet Local direct",
+      "duree": {
+        "secondes": 373,
+        "minutes": 6,
+        "estimee": true,
+        "statut": "estimée",
+        "source": "narration estimée à 140 mots/min"
+      },
+      "chapitres": [
+        {
+          "id": "intro",
+          "titre": "Introduction",
+          "debut": 0,
+          "fin": 39.8,
+          "estime": true
+        },
+        {
+          "id": "local",
+          "titre": "Wallet Local, sur l'appareil",
+          "debut": 39.8,
+          "fin": 117.2,
+          "estime": true
+        },
+        {
+          "id": "budget",
+          "titre": "Comprendre son mois",
+          "debut": 117.2,
+          "fin": 175.6,
+          "estime": true
+        },
+        {
+          "id": "projet",
+          "titre": "Crédits et projets",
+          "debut": 175.6,
+          "fin": 227.7,
+          "estime": true
+        },
+        {
+          "id": "cloud",
+          "titre": "Wallet Cloud et l'espace Famille",
+          "debut": 227.7,
+          "fin": 309.9,
+          "estime": true
+        },
+        {
+          "id": "avenir",
+          "titre": "Ce qui reste à faire",
+          "debut": 309.9,
+          "fin": 340.6,
+          "estime": true
+        },
+        {
+          "id": "conclusion",
+          "titre": "Conclusion",
+          "debut": 340.6,
+          "fin": 373.3,
+          "estime": true
+        }
+      ],
+      "statutProduit": "disponible",
+      "contientPilote": true,
+      "contientProjetEnDeveloppement": true,
+      "statutVideo": "en préparation",
+      "validation": {
+        "editoriale": "brouillon",
+        "technique": "non-produit"
+      },
+      "video": null,
+      "miniature": null,
+      "sousTitres": null,
+      "pisteChapitres": null,
+      "transcription": null
+    },
+    {
+      "id": "time",
+      "titre": "Keydy Time : gardez le fil de vos heures",
+      "sousTitre": "Pointage personnel sur Android, sans connexion",
+      "descriptionCourte": "Keydy Time, l'application Android pour pointer ses heures soi-même : arrivées, départs, pauses, solde d'heures, congés, statistiques, export Excel et sauvegarde.",
+      "descriptionDetaillee": "Keydy Time est une application Android autonome, pour suivre ses propres heures. Elle fonctionne hors connexion et ne demande aucun abonnement à Keydy Suite. La vidéo montre l'activation de l'achat, le réglage de l'horaire, le pointage d'une journée, la correction d'un jour, le solde d'heures et le compteur de congés, les rappels, les statistiques, l'export Excel et l'impression PDF, puis la sauvegarde avant un changement de téléphone. Données fictives.",
+      "categorie": {
+        "id": "presentation-produit",
+        "libelle": "Présentation de produit"
+      },
+      "logiciel": "Keydy Time",
+      "modulePrincipal": "time",
+      "modules": [
+        {
+          "id": "time",
+          "nom": "Pointage personnel hors ligne : arrivees/departs/pauses, horaire, solde d'heures, conges et absences, rappels, statistiques, exports Excel/PDF, sauvegarde",
+          "logiciel": "Keydy Time",
+          "statut": "disponible"
+        },
+        {
+          "id": "time-a-venir",
+          "nom": "Sauvegarde automatique versionnee, copie cloud facultative avec consentement",
+          "logiciel": "Keydy Time",
+          "statut": "projet en développement"
+        }
+      ],
+      "public": "Salariés, intérimaires et indépendants qui veulent suivre eux-mêmes leurs heures, leurs heures supplémentaires et leurs congés",
+      "motsCles": [
+        "pointage heures",
+        "application pointage Android",
+        "heures supplémentaires",
+        "solde de congés",
+        "feuille de temps Excel",
+        "Keydy Time",
+        "Keydy"
+      ],
+      "langue": "fr",
+      "locale": "fr-BE",
+      "versionLogiciel": "Keydy Time 2.1.2 (Android 10 et plus)",
+      "duree": {
+        "secondes": 269,
+        "minutes": 4,
+        "estimee": true,
+        "statut": "estimée",
+        "source": "narration estimée à 140 mots/min"
+      },
+      "chapitres": [
+        {
+          "id": "intro",
+          "titre": "Introduction",
+          "debut": 0,
+          "fin": 29.8,
+          "estime": true
+        },
+        {
+          "id": "demarrer",
+          "titre": "Activer et régler",
+          "debut": 29.8,
+          "fin": 64,
+          "estime": true
+        },
+        {
+          "id": "pointer",
+          "titre": "Pointer une journée",
+          "debut": 64,
+          "fin": 129.6,
+          "estime": true
+        },
+        {
+          "id": "soldes",
+          "titre": "Solde d'heures et congés",
+          "debut": 129.6,
+          "fin": 157.5,
+          "estime": true
+        },
+        {
+          "id": "exporter",
+          "titre": "Statistiques et export",
+          "debut": 157.5,
+          "fin": 191.3,
+          "estime": true
+        },
+        {
+          "id": "sauvegarde",
+          "titre": "Sauvegarde et suite du projet",
+          "debut": 191.3,
+          "fin": 242.2,
+          "estime": true
+        },
+        {
+          "id": "conclusion",
+          "titre": "Conclusion",
+          "debut": 242.2,
+          "fin": 269.1,
+          "estime": true
+        }
+      ],
+      "statutProduit": "disponible",
+      "contientPilote": false,
+      "contientProjetEnDeveloppement": true,
+      "statutVideo": "en préparation",
+      "validation": {
+        "editoriale": "brouillon",
+        "technique": "non-produit"
+      },
+      "video": null,
+      "miniature": null,
+      "sousTitres": null,
+      "pisteChapitres": null,
+      "transcription": null
+    },
+    {
+      "id": "suite-pilote",
+      "titre": "Keydy Suite : Bâtiment, Études & Architecture et Promotion en version pilote",
+      "sousTitre": "Un projet partagé entre trois métiers, de la publication à l'approbation",
+      "descriptionCourte": "Les trois nouvelles applications de Keydy Suite en version pilote : espaces privés, projet partagé, mandats, avancements vérifiés et approuvés. Ce qui marche déjà, et ce qui reste à faire.",
+      "descriptionDetaillee": "Keydy Bâtiment, Keydy Études & Architecture et Keydy Promotion sont en développement. Cette vidéo montre leur fondation pilote, en fonctionnement sur une installation de démonstration avec des sociétés fictives : l'espace privé de chaque métier, la publication d'une version figée, l'invitation d'un partenaire avec un mandat précis, la vérification puis l'approbation d'un avancement poste par poste, le dépôt d'un rapport par un intervenant de contrôle, et le lien avec Keydy Techniques spéciales. Elle termine par ce qui n'est pas encore réalisé : connexion unique, tarifs, paiement, notifications, raccord automatique avec Techniques spéciales, vente et réservations pour la promotion. Aucune date ni aucun tarif.",
+      "categorie": {
+        "id": "projet-en-developpement",
+        "libelle": "Projet en développement"
+      },
+      "logiciel": "Keydy Suite (Bâtiment, Études & Architecture, Promotion)",
+      "modulePrincipal": "suite-batiment",
+      "modules": [
+        {
+          "id": "suite-batiment",
+          "nom": "Chantiers tous metiers, postes de metre, prescriptions, chiffrage, publications d'avancement",
+          "logiciel": "Keydy Suite - Batiment",
+          "statut": "pilote"
+        },
+        {
+          "id": "suite-etudes",
+          "nom": "Missions, metres, cahiers de prescriptions, PDF et versions publiees",
+          "logiciel": "Keydy Suite - Etudes & Architecture",
+          "statut": "pilote"
+        },
+        {
+          "id": "suite-promotion",
+          "nom": "Operations, batiments, unites, lots, engagements, budgets",
+          "logiciel": "Keydy Suite - Promotion",
+          "statut": "pilote"
+        },
+        {
+          "id": "suite-projets-partages",
+          "nom": "Projets partages entre societes : invitations, mandats, verification/approbation des avancements",
+          "logiciel": "Keydy Suite",
+          "statut": "pilote"
+        },
+        {
+          "id": "suite-a-venir",
+          "nom": "Connexion unique, offres et tarifs, paiement, envoi des invitations et notifications, raccord automatique avec KeydyWeb, vente/reservations/financement (Promotion), exploitation en production",
+          "logiciel": "Keydy Suite",
+          "statut": "projet en développement"
+        }
+      ],
+      "public": "Entreprises du bâtiment, architectes, bureaux d'études, promoteurs et intervenants de contrôle (PEB, CertIBEau, coordination sécurité) qui veulent comprendre le projet Keydy Suite",
+      "motsCles": [
+        "Keydy Suite",
+        "logiciel bâtiment",
+        "bureau d'études",
+        "architecte",
+        "promotion immobilière",
+        "projet partagé",
+        "état d'avancement",
+        "collaboration chantier",
+        "Keydy"
+      ],
+      "langue": "fr",
+      "locale": "fr-BE",
+      "versionLogiciel": "Keydy Suite, fondation pilote (dépôt keydy-suite, révision 34aec3d), démonstration locale",
+      "duree": {
+        "secondes": 509,
+        "minutes": 8,
+        "estimee": true,
+        "statut": "estimée",
+        "source": "narration estimée à 140 mots/min"
+      },
+      "chapitres": [
+        {
+          "id": "intro",
+          "titre": "Introduction",
+          "debut": 0,
+          "fin": 48.8,
+          "estime": true
+        },
+        {
+          "id": "espaces",
+          "titre": "Trois espaces privés",
+          "debut": 48.8,
+          "fin": 186,
+          "estime": true
+        },
+        {
+          "id": "publier",
+          "titre": "Publier une version",
+          "debut": 186,
+          "fin": 232.8,
+          "estime": true
+        },
+        {
+          "id": "inviter",
+          "titre": "Inviter avec un mandat",
+          "debut": 232.8,
+          "fin": 300.6,
+          "estime": true
+        },
+        {
+          "id": "decider",
+          "titre": "Vérifier et approuver",
+          "debut": 300.6,
+          "fin": 345.3,
+          "estime": true
+        },
+        {
+          "id": "controle",
+          "titre": "Intervenants de contrôle",
+          "debut": 345.3,
+          "fin": 392.9,
+          "estime": true
+        },
+        {
+          "id": "ts",
+          "titre": "Le lien avec Techniques spéciales",
+          "debut": 392.9,
+          "fin": 426,
+          "estime": true
+        },
+        {
+          "id": "avenir",
+          "titre": "Ce qui reste à faire",
+          "debut": 426,
+          "fin": 470.4,
+          "estime": true
+        },
+        {
+          "id": "conclusion",
+          "titre": "Conclusion",
+          "debut": 470.4,
+          "fin": 508.9,
+          "estime": true
+        }
+      ],
+      "statutProduit": "pilote",
+      "contientPilote": true,
+      "contientProjetEnDeveloppement": true,
+      "statutVideo": "en préparation",
+      "validation": {
+        "editoriale": "brouillon",
+        "technique": "non-produit"
+      },
+      "video": null,
+      "miniature": null,
+      "sousTitres": null,
+      "pisteChapitres": null,
+      "transcription": null
+    }
+  ]
+}
