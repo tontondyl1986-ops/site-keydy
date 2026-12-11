@@ -56,4 +56,5 @@
   <url><loc>https://www.keydy.be/keydy-time.html</loc></url>
   <url><loc>https://www.keydy.be/produits.html</loc></url>
   <url><loc>https://www.keydy.be/a-propos.html</loc></url>
+  <url><loc>https://www.keydy.be/sources-donnees.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

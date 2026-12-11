@@ -53,7 +53,8 @@ export function renderSiteFooter(page = 'index.html') {
       ['aide.html', 'Centre d’aide'],
       ['demonstration.html', 'Vidéo de Keydy Suite'],
       ['logiciel-chauffagiste.html', 'Logiciel chauffagiste'],
-      ['facturation-electronique-peppol.html', 'Facturation Peppol']
+      ['facturation-electronique-peppol.html', 'Facturation Peppol'],
+      ['sources-donnees.html', 'Sources des données']
     ]],
     ['Keydy', [
       ['a-propos.html', 'À propos'],
@@ -72,7 +73,7 @@ export function renderSiteFooter(page = 'index.html') {
         <ul class="footer-links">${links.map(([target, label]) => `<li><a href="${href(target)}">${label}</a></li>`).join('')}</ul>
       </div>`).join('\n      ')}
     </nav>
-    <div class="footer-bottom">© 2026 Keydy · Belgique · <a href="mailto:info@keydy.be">info@keydy.be</a></div>
+    <div class="footer-bottom">© 2026 Keydy · Belgique · <a href="mailto:info@keydy.be">info@keydy.be</a><br><a href="${href('sources-donnees.html')}">Données produits</a> : base des produits PEB (epbd.be) — disponible · base européenne EPREL des produits à étiquetage énergétique — prévu</div>
   </div>
 </footer>`;
 }
