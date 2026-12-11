@@ -15,7 +15,9 @@ export async function initFreeTrial(document,fetcher=globalThis.fetch){
   const links=[...document.querySelectorAll('[data-start-trial]')];if(!links.length)return;
   const base=new URL(document.documentElement.dataset.keydyApi||'https://keydy.be');
   const status=document.querySelector('[data-trial-status]');let catalog=null;
+  const offers=[...document.querySelectorAll('[data-trial-offer]')];
   const update=()=>{
+    for(const offer of offers)offer.hidden=!(catalog&&trialAvailable(catalog));
     for(const link of links){
       if(!catalog||!trialAvailable(catalog)){link.removeAttribute('href');link.setAttribute('aria-disabled','true');continue;}
       const inputs=[...document.querySelectorAll('#modules input[name="module"]')];

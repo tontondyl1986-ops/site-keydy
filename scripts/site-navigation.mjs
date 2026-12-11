@@ -50,7 +50,6 @@ export function renderSiteFooter(page = 'index.html') {
     ['Produits', products],
     ['Ressources', [
       ['tarifs.html', 'Tarifs Keydy Suite'],
-      ['essai-gratuit.html', 'Essai gratuit Keydy Suite'],
       ['aide.html', 'Centre d’aide'],
       ['demonstration.html', 'Vidéo de Keydy Suite'],
       ['logiciel-chauffagiste.html', 'Logiciel chauffagiste'],
