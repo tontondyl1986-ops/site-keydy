@@ -57,4 +57,12 @@
   <url><loc>https://www.keydy.be/produits.html</loc></url>
   <url><loc>https://www.keydy.be/a-propos.html</loc></url>
   <url><loc>https://www.keydy.be/sources-donnees.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://www.keydy.be/modules.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.keydy.be/modules-terrain.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.keydy.be/modules-gestion.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.keydy.be/modules-equipe.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.keydy.be/modules-logistique.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.keydy.be/modules-calculs.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.keydy.be/grille-tarifs.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.keydy.be/tarifs.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
