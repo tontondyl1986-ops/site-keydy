@@ -22,7 +22,7 @@ export function renderSiteHeader(page = 'index.html') {
     const classes = [buttonClass, active && 'active'].filter(Boolean).join(' ');
     return `<a href="${href(target)}"${classes ? ` class="${classes}"` : ''}${active ? ' aria-current="page"' : ''}>${label}</a>`;
   };
-  const productLinks = [...products, ['modules.html', 'Modules Keydy Suite'], ['tarifs.html', 'Tarifs Keydy Suite'], ['grille-tarifs.html', 'Grille des tarifs'], ['aide.html', 'Centre d’aide']];
+  const productLinks = [...products, ['modules.html', 'Modules Keydy Suite'], ['tarifs.html', 'Tarifs Keydy Suite'], ['grille-tarifs.html', 'Grille des tarifs'], ['comparatif.html', 'Quel ensemble choisir ?'], ['faq.html', 'Questions fréquentes'], ['aide.html', 'Centre d’aide']];
   const productsActive = productLinks.some(([target]) => target === current);
   return `<header class="site-header" data-site-header>
   <div class="container nav">
@@ -52,6 +52,8 @@ export function renderSiteFooter(page = 'index.html') {
       ['modules.html', 'Modules Keydy Suite'],
       ['tarifs.html', 'Tarifs Keydy Suite'],
       ['grille-tarifs.html', 'Grille des tarifs'],
+      ['comparatif.html', 'Quel ensemble choisir ?'],
+      ['faq.html', 'Questions fréquentes'],
       ['aide.html', 'Centre d’aide'],
       ['demonstration.html', 'Vidéo de Keydy Suite'],
       ['logiciel-chauffagiste.html', 'Logiciel chauffagiste'],

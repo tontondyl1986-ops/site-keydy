@@ -65,4 +65,6 @@
   <url><loc>https://www.keydy.be/modules-calculs.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.keydy.be/grille-tarifs.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.keydy.be/tarifs.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.keydy.be/comparatif.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.keydy.be/faq.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
