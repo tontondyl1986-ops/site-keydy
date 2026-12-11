@@ -144,7 +144,7 @@ export async function initCommerce(document,fetcher=globalThis.fetch){
         const detail=document.createElement('details');detail.className='price-detail';detail.open=true;const heading=document.createElement('summary');heading.textContent='Détail mensuel HTVA';detail.append(heading,...rows,line('Total mensuel avant remise annuelle',money(p.monthlyHt)));
         const divider=document.createElement('hr');divider.className='summary-divider';
         summary.append(total,period,detail,line('Abonnement HTVA / '+(selection.annual?'an':'mois'),money(p.recurringHt)),line('TVA',money(p.recurringVat)),divider,
-          line('Import Excel autonome', 'Inclus'),line('Reprise par Keydy (option unique HTVA)',money(p.setupHt)),line('TVA de l’option',money(p.setupVat)),line('Premier paiement TTC',money(Math.round((p.recurringTtc+p.setupTtc)*100)/100)));
+          line('Reprise par Keydy (option unique HTVA)',money(p.setupHt)),line('TVA de l’option',money(p.setupVat)),line('Premier paiement TTC',money(Math.round((p.recurringTtc+p.setupTtc)*100)/100)));
         for(const [cycle,label,quote] of [[false,'Mensuel',pair.monthly],[true,'Annuel',pair.annual]]){
           const choice=document.createElement('button');choice.type='button';choice.className='cycle-choice';choice.setAttribute('aria-pressed',String(selection.annual===cycle));choice.dataset.cycle=cycle?'annual':'monthly';
           const name=document.createElement('strong'),cost=document.createElement('span');name.textContent=label;cost.textContent=money(quote.recurringHt)+' HTVA / '+(cycle?'an':'mois');choice.append(name,cost);

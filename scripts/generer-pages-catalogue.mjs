@@ -335,8 +335,8 @@ ${familyTables}
         <li>Paiement mensuel, ou annuel avec une remise de ${annualDiscount} % sur l’abonnement.</li>
         <li>TVA de ${vat} % en sus des montants HTVA.</li>
         ${catalog.recurringPaymentRequired === true ? '<li>L’abonnement se renouvelle et est prélevé automatiquement tant qu’il n’est pas résilié.</li>' : ''}
-        ${catalog.selfImportIncluded === true ? '<li>L’import autonome de vos données avec les modèles Excel est compris, sans frais de mise en service obligatoires.</li>' : ''}
-        ${Number.isFinite(catalog.assistedImportHt) ? `<li>Option : reprise de vos données par Keydy, ${money(catalog.assistedImportHt)} HTVA, facturée une seule fois.</li>` : ''}
+        <li>Aucun frais de mise en service obligatoire pour un abonnement souscrit en ligne.</li>
+        ${Number.isFinite(catalog.assistedImportHt) ? `<li>Reprise de vos données existantes : prestation de Keydy, en option, ${money(catalog.assistedImportHt)} HTVA, facturée une seule fois. <a href="contact.html?produit=suite">Contactez-nous</a> pour en parler.</li>` : '<li>Reprise de vos données existantes : <a href="contact.html?produit=suite">contactez-nous</a>.</li>'}
         <li>Offre en ligne réservée aux entreprises établies en Belgique ; pour un autre pays, <a href="contact.html?produit=suite&amp;demande=devis">demandez un devis</a>.</li>
       </ul>
 

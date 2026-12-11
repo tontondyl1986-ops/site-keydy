@@ -16,8 +16,7 @@ export const socle = {
   intro: 'La base commune de chaque abonnement : vos clients, leurs sites, leurs installations et vos devis, dans un même espace.',
   items: [
     'Clients, sites et installations : coordonnées, contacts, équipements et historique du dossier.',
-    'Devis : lignes, options, document PDF, envoi et signature en ligne.',
-    'Import autonome de vos données avec les modèles Excel et l’aperçu avant confirmation.'
+    'Devis : lignes, options, document PDF, envoi et signature en ligne.'
   ],
   note: 'La facturation et les autres modules ne sont compris que s’ils sont souscrits.',
   media: [
