@@ -11,7 +11,15 @@
 //  - KeydyWeb : KeydySubscribeView (Belgique, TVA indicative), DocumentationView
 //    (APK, import et export Excel, résiliation), ApplicationAccessService
 //    (KeydyApp avec Calendrier & planning ou Interventions terrain avancées),
-//    KeydyCollectionService (carte ou domiciliation SEPA) ;
+//    KeydyCollectionService et KeydySubscriptionPortal (Stripe, carte ou
+//    domiciliation SEPA pour l'abonnement en ligne : Bancontact n'est proposé
+//    que pour un paiement ponctuel sans prélèvement, donc pas ici) ;
+//  - décisions de Dylan du 11/12/2026 : engagement d'un mois ou de douze mois
+//    résiliable sans préavis ; changement de modules le jour même, au prorata,
+//    repris sur la facture suivante ; hébergement chez Hostinger ; données
+//    gardées 30 jours après la résiliation puis supprimées ; support à
+//    info@keydy.be ; KeydyApp sur Android uniquement ; reprise des données =
+//    prestation (pas de promesse d'import autonome sur le site) ;
 //  - KeydyApp : minSdk 26 (Android 8.0), Testo 300 en Bluetooth ;
 //  - site : facturation-electronique-peppol.html, sources-donnees.html,
 //    confidentialite.html, catalogue-modules.mjs.
@@ -22,7 +30,7 @@
 // tant que le catalogue répond freeTrialAvailable=false.
 
 export function faq(c) {
-  const {money, tiers, userPrice, includedUsers, maxUsers, annualDiscount, vat, assistedImportHt, selfImportIncluded,
+  const {money, tiers, userPrice, includedUsers, maxUsers, annualDiscount, vat, assistedImportHt,
     recurringPaymentRequired, subscriptionsOpen, freeTrialAvailable, freeTrialDays, modulesCount, perUserModules} = c;
   const tierText = tiers.map(t => `${money(t.price)} de ${t.start} à ${t.end} utilisateurs`).join(', ');
   const devis = '<a href="contact.html?produit=suite&amp;demande=devis">demandez un devis</a>';
@@ -44,9 +52,9 @@ export function faq(c) {
         {q: 'Les prix affichés comprennent-ils la TVA ?',
           a: `<p>Non. Les prix sont hors TVA ; la TVA de ${vat} % s’y ajoute pour une entreprise belge. Pour une autre situation fiscale, ${devis}.</p>`},
         {q: 'Y a-t-il des frais de mise en service ?',
-          a: `<p>Pas pour un abonnement souscrit en ligne : aucun frais de mise en service n’est obligatoire.${selfImportIncluded ? ' L’import de vos données avec nos modèles Excel est compris.' : ''}${Number.isFinite(assistedImportHt) ? ` Si vous préférez que Keydy reprenne vos données, l’option coûte ${money(assistedImportHt)} HTVA, facturés une seule fois.` : ''}</p>`},
+          a: `<p>Pas pour un abonnement souscrit en ligne : aucun frais de mise en service n’est obligatoire.${Number.isFinite(assistedImportHt) ? ` Si vous souhaitez que Keydy reprenne vos données existantes, l’option coûte ${money(assistedImportHt)} HTVA, facturés une seule fois.` : ''}</p>`},
         {q: 'Comment se fait le paiement ?',
-          a: `<p>Le premier paiement se fait en ligne, par Stripe, par carte bancaire ou par domiciliation SEPA.${recurringPaymentRequired ? ' Les échéances suivantes sont ensuite prélevées automatiquement : votre accord explicite au prélèvement est demandé au moment de souscrire.' : ''}</p><!-- à confirmer : Bancontact pour le premier paiement (PaymentProviderClient le prévoit, mais le prélèvement récurrent n'accepte que carte et SEPA) ; envoi des factures d'abonnement par Peppol. -->`},
+          a: `<p>Le paiement se fait en ligne, par Stripe : vous choisissez la carte bancaire ou la domiciliation SEPA.${recurringPaymentRequired ? ' Les échéances suivantes sont ensuite prélevées automatiquement avec le même moyen de paiement : votre accord explicite au prélèvement est demandé au moment de souscrire.' : ''}</p><!-- à confirmer : envoi des factures d'abonnement par Peppol. -->`},
         {q: 'L’abonnement est-il déductible fiscalement ?',
           a: '<p>Pour les périodes imposables 2024 à 2027, les petites entreprises et les indépendants bénéficient d’une déduction majorée de 120 % sur les abonnements aux logiciels de facturation. Vérifiez avec votre comptable si elle s’applique à votre situation. Plus d’informations sur la page <a href="facturation-electronique-peppol.html">facturation électronique Peppol</a>.</p><!-- à confirmer : la déduction majorée couvre-t-elle tout l\'abonnement Keydy ou seulement la partie facturation ? Texte repris de la page Peppol déjà publiée. -->'}
       ]
@@ -55,11 +63,11 @@ export function faq(c) {
       id: 'engagement', kicker: 'Engagement et résiliation', title: 'Durée, changements et arrêt',
       questions: [
         {q: 'Suis-je engagé pour un an ?',
-          a: '<p>Pas si vous souscrivez en ligne au paiement mensuel. La première période dure un mois (paiement mensuel) ou douze mois (paiement annuel). Elle se renouvelle ensuite automatiquement, au même rythme et aux prix acceptés, tant que vous ne résiliez pas. Un abonnement préparé par Keydy sur devis suit son propre contrat, qui prévoit une durée de douze mois renouvelable : lisez-le avant de signer.</p><!-- à confirmer : relecture juridique par Dylan (conditions particulières de la souscription autonome, KeydySubscriptionDocuments, face à l\'article 2 du contrat R8). -->'},
+          a: '<p>Seulement si vous le choisissez. En ligne, l’engagement dure un mois ou douze mois, selon votre choix. La période se renouvelle ensuite automatiquement, au même rythme et aux prix acceptés, tant que vous ne résiliez pas. Vous pouvez résilier sans préavis : l’accès reste ouvert jusqu’à la fin de la période payée. Un abonnement préparé par Keydy sur devis suit son propre contrat, qui prévoit une durée de douze mois renouvelable : lisez-le avant de signer.</p>'},
         {q: 'Comment résilier mon abonnement ?',
           a: '<p>L’administrateur résilie en ligne, dans Mon abonnement, rubrique Paiements et contrat. L’écran affiche la date de fin de la période payée avant votre confirmation. Vous gardez l’accès jusqu’à cette date, sans préavis supplémentaire. Il n’y a pas de remboursement automatique de la période en cours. Vous pouvez annuler la résiliation avant la date de fin.</p>'},
         {q: 'Puis-je ajouter ou retirer des modules en cours d’abonnement ?',
-          a: '<p>Oui, dans Mon abonnement, rubrique Modules et réglages. Keydy affiche le nouveau prix et la date d’effet avant que vous acceptiez. Un changement de modules prend effet le premier jour du mois qui suit votre accord. Les données d’un module retiré sont conservées.</p><!-- à confirmer : la date d\'effet est celle des avenants de modules (KeydySubscriptionChangeService) ; les conditions générales de la souscription autonome parlent aussi de « fin de la période payée ». -->'},
+          a: '<p>Oui, dans Mon abonnement, rubrique Modules et réglages. Keydy affiche le nouveau prix avant que vous acceptiez. Le changement prend effet le jour même : le montant est calculé au prorata des jours utilisés et repris sur votre facture suivante. Les données d’un module retiré sont conservées.</p>'},
         {q: 'Puis-je changer le nombre d’utilisateurs ?',
           a: `<p>Oui. Un ajout se fait par un changement d’abonnement, avec son prix et sa date d’effet. Désactiver le compte d’un collaborateur conserve ses données, mais ne réduit pas à lui seul le nombre de licences facturées : la réduction prend effet à la fin de la période payée. En ligne, l’abonnement va jusqu’à ${maxUsers} utilisateurs ; au-delà, ${devis}.</p>`},
         {q: 'Les prix peuvent-ils augmenter ?',
@@ -70,11 +78,11 @@ export function faq(c) {
       id: 'donnees', kicker: 'Vos données', title: 'Hébergement, sauvegardes, export et RGPD',
       questions: [
         {q: 'Où mes données sont-elles hébergées ?',
-          a: '<p>L’hébergement principal est situé dans l’Union européenne, avec des sauvegardes quotidiennes, comme le prévoit le contrat. Chaque entreprise dispose de son propre espace, séparé de ceux des autres organisations. Les modalités réelles d’hébergement et les prestataires techniques vous sont communiqués avant l’activation.</p><!-- à confirmer : nom de l\'hébergeur, pays exact et durée de conservation des sauvegardes (confidentialite.html dit encore « prévu dans l\'Union européenne »). -->'},
+          a: '<p>Keydy est hébergé chez Hostinger. Comme le prévoit le contrat, l’hébergement principal est situé dans l’Union européenne, avec des sauvegardes quotidiennes. Chaque entreprise dispose de son propre espace, séparé de ceux des autres organisations. Les prestataires techniques vous sont communiqués avant l’activation.</p><!-- à confirmer : pays du serveur (non documenté dans le dépôt KeydyWeb) et durée de conservation des sauvegardes ; confidentialite.html dit encore « prévu dans l\'Union européenne ». -->'},
         {q: 'À qui appartiennent mes données ?',
           a: '<p>À vous. Vous conservez vos droits sur les données que vous saisissez ou importez. Keydy ne les revend pas et ne les réutilise pas pour d’autres clients.</p>'},
         {q: 'Puis-je exporter mes données ?',
-          a: '<p>Oui. Un administrateur peut exporter à tout moment vos clients, sites, installations et articles en Excel, depuis Importer mes données. À la fin du contrat, vous pouvez demander la restitution de vos données pendant 30 jours : l’export est fourni dans les 15 jours ouvrés de la demande, sans frais de récupération standard.</p><!-- à confirmer : formats de l\'export de fin de contrat (devis, factures, documents) ; durée de conservation des données après une résiliation en ligne (KeydySubscriptionDocuments dit seulement « conservées »). -->'},
+          a: '<p>Oui. Un administrateur peut exporter à tout moment vos clients, sites, installations et articles en Excel, depuis Importer mes données. Après une résiliation, vos données sont gardées 30 jours, puis supprimées. Pendant ces 30 jours, vous pouvez demander leur restitution : l’export est fourni dans les 15 jours ouvrés de la demande, sans frais de récupération standard.</p><!-- à confirmer : formats de l\'export de fin de contrat (devis, factures, documents). -->'},
         {q: 'Keydy respecte-t-il le RGPD ?',
           a: '<p>Pour les données de vos clients et de votre personnel, votre entreprise est responsable du traitement et Keydy agit comme sous-traitant, sur vos instructions. Une annexe de protection des données est jointe au contrat : confidentialité, sécurité, signalement des incidents, assistance, restitution et suppression. Les prestataires techniques et leurs pays de traitement sont communiqués et soumis à votre accord avant activation. Voir aussi la page <a href="confidentialite.html">confidentialité</a>.</p>'},
         {q: 'Puis-je changer de logiciel plus tard ?',
@@ -85,7 +93,7 @@ export function faq(c) {
       id: 'support', kicker: 'Support', title: 'Aide et accompagnement',
       questions: [
         {q: 'Comment obtenir de l’aide ?',
-          a: '<p>Par e-mail, à <a href="mailto:info@keydy.be">info@keydy.be</a>, du lundi au vendredi de 9 h à 17 h, heure de Bruxelles, hors jours fériés belges. Ces horaires sont ceux de prise en charge des demandes : ils ne garantissent pas un délai de réponse. Dans Keydy, le menu Aide donne accès à la documentation, aux guides par module et aux modèles d’import.</p><!-- à confirmer : adresse de support à communiquer aux abonnés (info@keydy.be ou une adresse dédiée). -->'},
+          a: '<p>Par e-mail, à <a href="mailto:info@keydy.be">info@keydy.be</a>, du lundi au vendredi de 9 h à 17 h, heure de Bruxelles, hors jours fériés belges. Ces horaires sont ceux de prise en charge des demandes : ils ne garantissent pas un délai de réponse. Dans Keydy, le menu Aide donne accès à la documentation et aux guides par module.</p>'},
         {q: 'Le support est-il compris dans l’abonnement ?',
           a: '<p>Oui : le support par e-mail, la maintenance et les mises à jour sont compris. Une formation complémentaire, un import supplémentaire de données ou un développement spécifique font l’objet d’un devis distinct, accepté avant toute intervention. Rien n’est facturé automatiquement.</p>'},
         {q: 'Puis-je voir Keydy avant de m’abonner ?',
@@ -96,7 +104,7 @@ export function faq(c) {
       id: 'keydyapp', kicker: 'KeydyApp et matériel', title: 'Tablette, smartphone et appareils',
       questions: [
         {q: 'Sur quels appareils KeydyApp fonctionne-t-elle ?',
-          a: '<p>KeydyApp est une application Android : elle fonctionne sur une tablette ou un smartphone Android 8.0 ou plus récent. Elle n’existe pas pour iPhone ou iPad. Au bureau, KeydyWeb s’utilise dans le navigateur.</p><!-- à confirmer : taille d\'écran ou modèle de tablette conseillé. -->'},
+          a: '<p>KeydyApp fonctionne uniquement sur Android : une tablette ou un smartphone Android 8.0 ou plus récent. Elle n’existe pas pour iPad ni pour iPhone. Au bureau, KeydyWeb s’utilise dans le navigateur.</p>'},
         {q: 'Comment installer KeydyApp ?',
           a: '<p>KeydyApp n’est pas distribuée par le Play Store. Chaque utilisateur télécharge le fichier d’installation (APK) depuis son compte Keydy, dans Aide puis Documentation, l’ouvre et suit les instructions. Android peut demander d’autoriser le navigateur comme source d’installation. Pour une mise à jour, gardez l’application existante afin de conserver ses données locales.</p>'},
         {q: 'Quels modules faut-il pour utiliser KeydyApp ?',
@@ -122,11 +130,9 @@ export function faq(c) {
       id: 'demarrage', kicker: 'Mise en route', title: 'Reprise de vos données',
       questions: [
         {q: 'Comment reprendre mes clients et mes installations ?',
-          a: '<p>Vous les importez vous-même, avec les modèles Excel fournis dans Keydy : chaque colonne est expliquée et illustrée. Importez d’abord les clients, puis les sites, puis les installations ; les articles sont indépendants. Vous vérifiez l’aperçu et corrigez les erreurs avant de confirmer. Chaque fichier peut contenir jusqu’à 5 000 lignes, pour 5 Mo au maximum.</p>'},
-        {q: 'Keydy peut-il reprendre mes données à ma place ?',
           a: Number.isFinite(assistedImportHt)
-            ? `<p>Oui, en option : la reprise de vos données par Keydy coûte ${money(assistedImportHt)} HTVA, facturés une seule fois. Vous la choisissez au moment de souscrire. Un import complémentaire après la mise en service se fait sur devis.</p><!-- à confirmer : périmètre exact de la reprise à ${assistedImportHt} € (fichiers acceptés, volumes, délai). -->`
-            : `<p>Sur demande : ${devis}.</p>`}
+            ? `<p>La reprise de vos données existantes est une prestation de Keydy : <a href="contact.html?produit=suite">contactez-nous</a> pour en parler. Elle est proposée en option au moment de souscrire, pour ${money(assistedImportHt)} HTVA, facturés une seule fois. Une reprise complémentaire après la mise en service se fait sur devis.</p><!-- à confirmer : périmètre exact de la reprise à ${assistedImportHt} € (fichiers acceptés, volumes, délai). -->`
+            : `<p>La reprise de vos données existantes est une prestation de Keydy : ${devis}.</p>`}
       ]
     },
     {
