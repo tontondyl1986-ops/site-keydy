@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="300 230 780 790" role="img" aria-label="Keydy">
+  <title>Keydy</title>
+
+  <!--
+    Logo Keydy, vectorise a partir de logo-keydy.jpg (1254 x 1254).
+    Les coordonnees viennent d'une analyse des pixels de l'image, pas d'un
+    trace a l'oeil : les aretes du K et le cercle technique ont ete releves
+    par balayage de lignes, ce qui evite les derives de quelques pixels qui se
+    voient des qu'on agrandit.
+
+    Trois raisons de preferer ce SVG au JPEG :
+      - il n'a pas de fond opaque, donc il se pose sur n'importe quelle couleur
+        au lieu d'imposer sa tuile navy ;
+      - il reste net a toutes les tailles, y compris a l'impression, la ou un
+        JPEG de 1254 px affiche a 88 px perd tout son detail au moment ou on
+        l'agrandit pour une couverture ;
+      - il pese quelques kilo-octets au lieu de 49.
+
+    Marque seule (fond sombre), sans le trace technique : lisible des les petites
+    tailles. La composition complete reste dans logo-keydy.svg.
+  -->
+
+  <defs>
+    <!-- Le bras bleu s'eclaircit vers le bas a droite, comme sur l'original. -->
+    <linearGradient id="kd-blue" x1="500" y1="640" x2="1047" y2="992" gradientUnits="userSpaceOnUse">
+      <stop offset="0"   stop-color="#1668d8"/>
+      <stop offset="0.55" stop-color="#1a7ff0"/>
+      <stop offset="1"   stop-color="#2b93ff"/>
+    </linearGradient>
+    <!-- Le pli du bras blanc : l'arete de droite prend un gris tres leger. -->
+    <linearGradient id="kd-white" x1="336" y1="0" x2="500" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0"    stop-color="#ffffff"/>
+      <stop offset="0.82" stop-color="#ffffff"/>
+      <stop offset="1"    stop-color="#e4ecf6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ══════ Le K ══════
+       Ordre de trace volontaire : le bras bleu passe DERRIERE la barre
+       verticale, et son ombre marque le pli. Dessiner la barre en dernier
+       reproduit ce recouvrement sans decouper aucune forme. -->
+
+  <!-- Bras inferieur, bleu. -->
+  <polygon points="500,632 712,632 1047,992 835,992" fill="url(#kd-blue)"/>
+
+  <!-- Ombre du pli, la ou le ruban bleu passe derriere la barre. -->
+  <polygon points="500,706 562,900 500,900" fill="#0d4ea6"/>
+
+  <!-- Bras superieur, blanc. -->
+  <polygon points="778,292 936,292 524,723 524,558" fill="#ffffff"/>
+
+  <!-- Barre verticale, avec son pli a droite. -->
+  <polygon points="336,358 494,258 494,992 336,892" fill="url(#kd-white)"/>
+</svg>

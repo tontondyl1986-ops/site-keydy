@@ -26,7 +26,7 @@ export function renderSiteHeader(page = 'index.html') {
   const productsActive = productLinks.some(([target]) => target === current);
   return `<header class="site-header" data-site-header>
   <div class="container nav">
-    <a class="brand" href="${href('index.html')}" aria-label="Keydy, accueil"><img src="${href('assets/img/keydy-logo.png')}" alt="Keydy"></a>
+    <a class="brand site-brand" href="${href('index.html')}" aria-label="Keydy, accueil"><img src="${href('assets/img/logo-keydy-marque-clair.svg')}" alt="" width="44" height="44"><span aria-hidden="true">Keydy</span></a>
     <button class="nav-toggle" data-site-menu-toggle type="button" aria-label="Menu principal" aria-controls="navigation-principale" aria-expanded="false" hidden>Menu <span aria-hidden="true">☰</span></button>
     <nav class="nav-links" id="navigation-principale" aria-label="Navigation principale">
       ${link('index.html', 'Accueil')}
@@ -69,7 +69,7 @@ export function renderSiteFooter(page = 'index.html') {
   return `<footer class="footer" data-site-footer>
   <div class="container">
     <nav class="footer-grid" aria-label="Navigation de pied de page">
-      <div><a href="${href('index.html')}" aria-label="Keydy, accueil"><img src="${href('assets/img/keydy-logo-white.png')}" alt="Keydy"></a></div>
+      <div><a class="site-brand footer-brand" href="${href('index.html')}" aria-label="Keydy, accueil"><img src="${href('assets/img/logo-keydy-marque.svg')}" alt="" width="40" height="40"><span aria-hidden="true">Keydy</span></a></div>
       ${groups.map(([title, links]) => `<div>
         <h2>${title}</h2>
         <ul class="footer-links">${links.map(([target, label]) => `<li><a href="${href(target)}">${label}</a></li>`).join('')}</ul>

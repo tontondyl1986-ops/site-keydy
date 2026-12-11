@@ -1,3 +1,20 @@
+/* Logo officiel Keydy (marque K + nom), voir Keydey-Commercial/keydy_html/assets. */
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.55rem;
+  letter-spacing: -.02em;
+  line-height: 1;
+}
+.site-header .site-brand { color: var(--navy, #0f2b4a); }
+.site-header .site-brand img,
+.footer .site-brand img { width: 44px; height: 44px; }
+.footer .footer-brand,
+.footer .footer-brand:hover { color: #fff; text-decoration: none; }
+.footer .footer-brand img { width: 40px; height: 40px; }
+
 .site-header:is([data-site-header], [data-keydy-site-header]) .nav {
   height: auto;
   min-height: 76px;
