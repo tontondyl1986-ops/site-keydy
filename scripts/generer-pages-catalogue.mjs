@@ -16,6 +16,8 @@
 import { writeFile } from 'node:fs/promises';
 import { renderSiteHeader, renderSiteFooter } from './site-navigation.mjs';
 import { socle, utilisateurs, familles, preparation, nonCompris } from './catalogue-modules.mjs';
+import { faq } from './catalogue-faq.mjs';
+import { profils } from './catalogue-profils.mjs';
 
 const api = new URL(process.env.KEYDY_API || 'https://keydy.be');
 const root = new URL('../', import.meta.url);
@@ -107,8 +109,8 @@ const moduleLink = (key, from) => {
 };
 const unitOf = m => m.perUser ? 'HTVA par utilisateur et par mois' : 'HTVA par mois';
 
-function page({ file, title, description, h1, breadcrumb, lead, body, video = false }) {
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="icon" type="image/png" href="assets/img/keydy-icon.png"><link rel="stylesheet" href="assets/css/styles.css"><link rel="stylesheet" href="assets/css/fonctionnalites.css"><link rel="stylesheet" href="assets/css/modules.css"><meta name="description" content="${esc(description)}"><link rel="canonical" href="https://www.keydy.be/${file}"><meta property="og:type" content="website"><meta property="og:site_name" content="Keydy"><meta property="og:locale" content="fr_BE"><meta property="og:url" content="https://www.keydy.be/${file}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="https://www.keydy.be/assets/img/og-keydy.jpg">
+function page({ file, title, description, h1, breadcrumb, lead, body, video = false, head = '' }) {
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="icon" type="image/png" href="assets/img/keydy-icon.png"><link rel="stylesheet" href="assets/css/styles.css"><link rel="stylesheet" href="assets/css/fonctionnalites.css"><link rel="stylesheet" href="assets/css/modules.css"><meta name="description" content="${esc(description)}"><link rel="canonical" href="https://www.keydy.be/${file}"><meta property="og:type" content="website"><meta property="og:site_name" content="Keydy"><meta property="og:locale" content="fr_BE"><meta property="og:url" content="https://www.keydy.be/${file}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="https://www.keydy.be/assets/img/og-keydy.jpg">${head}
   <link rel="stylesheet" href="assets/css/site-navigation.css">
 </head><body>
 <!-- Page générée par scripts/generer-pages-catalogue.mjs : ne pas modifier à la main. -->
@@ -358,6 +360,146 @@ ${familyTables}
     description: `Prix HTVA de Keydy Suite : socle dès ${money(tiers[0].price)} par mois, ${money(userPrice)} par utilisateur, modules à la carte, remise annuelle et coûts tiers.`,
     h1: 'Grille des tarifs de Keydy Suite', breadcrumb: '<a href="keydy-suite.html">Keydy Suite</a> / Grille des tarifs',
     lead: 'Le socle, le prix par utilisateur, chaque module et ce qui n’est pas compris, sur une seule page. Pour calculer votre prix, utilisez le <a href="tarifs.html">configurateur</a>.', body
+  }));
+}
+
+// ---------- Questions fréquentes (lot L2) ----------
+{
+  const sections = faq({
+    money, tiers, userPrice, includedUsers, maxUsers, annualDiscount, vat,
+    assistedImportHt: catalog.assistedImportHt, selfImportIncluded: catalog.selfImportIncluded === true,
+    recurringPaymentRequired: catalog.recurringPaymentRequired === true,
+    subscriptionsOpen: catalog.subscriptionsOpen === true, freeTrialAvailable: catalog.freeTrialAvailable === true,
+    freeTrialDays: catalog.freeTrialDays, modulesCount: available.size,
+    perUserModules: [...available.values()].filter(m => m.perUser).map(m => m.label)
+  });
+  // Texte brut des données structurées : exactement le texte affiché, sans les
+  // commentaires « à confirmer » (jamais de contenu caché).
+  const plain = html => html.replace(/<!--[\s\S]*?-->/g, '').replace(/<\/p>\s*<p>/g, ' ').replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const questions = sections.flatMap(s => s.questions);
+  for (const q of questions) if (!q.q || !plain(q.a)) throw new Error('Question de la FAQ sans réponse : ' + q.q);
+  if (catalog.freeTrialAvailable !== true && questions.some(q => q.a.includes('essai-gratuit.html') || /sans carte/i.test(plain(q.a))))
+    throw new Error('La FAQ promet un essai alors que le catalogue le ferme');
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://www.keydy.be/' },
+        { '@type': 'ListItem', position: 2, name: 'Questions fréquentes', item: 'https://www.keydy.be/faq.html' }] },
+      { '@type': 'FAQPage', mainEntity: questions.map(q => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: plain(q.a) } })) }
+    ]
+  }).replace(/</g, '\\u003c');
+  const body = `
+  <nav class="module-families" aria-label="Thèmes des questions">
+    <div class="container">
+      <ul>
+        ${sections.map(s => `<li><a href="#${s.id}">${esc(s.kicker)}</a></li>`).join('\n        ')}
+      </ul>
+    </div>
+  </nav>
+  <div class="module-list container"><p class="module-stamp">${esc(stamp)}</p></div>
+${sections.map((s, i) => `  <section class="section${i % 2 ? ' alt' : ''} faq-section" id="${s.id}" aria-labelledby="titre-${s.id}">
+    <div class="container">
+      <div class="section-head"><span class="kicker">${esc(s.kicker)}</span><h2 id="titre-${s.id}">${esc(s.title)}</h2></div>
+      <div class="grid-2 faq-list">
+        ${s.questions.map(q => `<article class="card faq-item"><h3>${esc(q.q)}</h3>${q.a}</article>`).join('\n        ')}
+      </div>
+    </div>
+  </section>`).join('\n')}`;
+  outputs.set('faq.html', page({
+    file: 'faq.html', title: 'Questions fréquentes avant de s’abonner à Keydy Suite | Keydy',
+    description: 'Prix, engagement, résiliation, données, support, KeydyApp, Peppol et reprise des données : les réponses avant de vous abonner à Keydy Suite.',
+    h1: 'Questions fréquentes avant de vous abonner', breadcrumb: '<a href="index.html">Accueil</a> / Questions fréquentes',
+    lead: 'Prix, engagement, données, support, KeydyApp et Peppol : ce qu’il faut savoir avant de choisir Keydy Suite. Les montants viennent du catalogue Keydy.',
+    body, head: `<script type="application/ld+json">${jsonLd}</script>`
+  }));
+}
+
+// ---------- Quel ensemble pour mon entreprise ? (lot L2) ----------
+{
+  for (const p of profils) {
+    for (const key of [...p.modules, ...p.options]) if (!available.has(key)) throw new Error(`Profil ${p.id} : module non souscriptible ${key}`);
+    for (const key of p.preparation || []) if (!unavailable.has(key)) throw new Error(`Profil ${p.id} : module en préparation inconnu ${key}`);
+    for (const key of p.modules) for (const req of available.get(key).required || []) if (!p.modules.includes(req)) throw new Error(`Profil ${p.id} : ${key} nécessite ${req}`);
+    for (const key of p.modules) if (!p.why[key]) throw new Error(`Profil ${p.id} : rôle de ${key} non expliqué`);
+    if (p.users > maxUsers) throw new Error(`Profil ${p.id} : plus d’utilisateurs que le libre-service`);
+    p.monthly = await preview(p.modules, p.users, false);
+    p.annual = await preview(p.modules, p.users, true);
+    const lineCodes = p.monthly.lines.map(l => l.code);
+    for (const key of p.modules) if (!lineCodes.includes(key)) throw new Error(`Profil ${p.id} : ${key} absent du prix calculé`);
+  }
+  const prepLink = key => {
+    const famille = familles.find(f => f.preparation.includes(key));
+    if (!famille) throw new Error('Module en préparation sans page : ' + key);
+    return `<a href="${famille.file}#${anchor(key)}">${esc(label(key))}</a>`;
+  };
+  const tierOf = users => tiers.find(t => users >= t.start && users <= t.end);
+  const unitPrice = key => `${money(available.get(key).monthly)}${available.get(key).perUser ? ' par utilisateur' : ''}`;
+  // Tableau récapitulatif : modules dans l'ordre des familles.
+  const order = familles.flatMap(f => f.modules.map(m => m.key));
+  const rows = order.filter(k => profils.some(p => p.modules.includes(k) || p.options.includes(k)));
+  const matrix = `
+      <div class="price-table-wrap"><table class="price-table comparatif-table">
+        <thead><tr><th scope="col">Module</th>${profils.map(p => `<th scope="col"><a href="#${p.id}">${esc(p.title)}</a></th>`).join('')}</tr></thead>
+        <tbody>
+            ${rows.map(k => `<tr><th scope="row">${moduleLink(k, 'comparatif.html')}</th>${profils.map(p => `<td>${p.modules.includes(k) ? '<strong>Conseillé</strong>' : p.options.includes(k) ? 'En option' : '<span aria-label="non prévu">—</span>'}</td>`).join('')}</tr>`).join('\n            ')}
+        </tbody>
+      </table></div>`;
+  const cards = profils.map(p => {
+    const tier = tierOf(p.users);
+    const next = tiers[tiers.indexOf(tier) + 1];
+    const tierText = p.tierNote && next ? ` Au-delà de ${tier.end} utilisateurs, le socle passe à ${money(next.price)} HTVA par mois.` : '';
+    return `
+      <article class="profil" id="${p.id}" aria-labelledby="titre-${p.id}">
+        <h2 id="titre-${p.id}">${esc(p.title)}</h2>
+        <p>${esc(p.who)}</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Les modules conseillés</h3>
+            <ul class="profil-modules">
+              ${p.modules.map(k => `<li>${moduleLink(k, 'comparatif.html')} <span class="profil-prix">${unitPrice(k)} par mois</span><br><small>${esc(p.why[k])}</small></li>`).join('\n              ')}
+            </ul>
+            <p class="module-note">En option : ${p.options.map(k => `${moduleLink(k, 'comparatif.html')} (${unitPrice(k)})`).join(', ')}.</p>${(p.preparation || []).length ? `
+            <p class="module-note">En préparation, sans prix : ${p.preparation.map(prepLink).join(', ')}.</p>` : ''}
+          </div>
+          <div class="card">
+            <h3>Exemple : ${esc(p.usersLabel)}</h3>
+            <ul class="price-lines">${p.monthly.lines.map(l => `<li><span>${esc(l.label)}${l.quantity !== 1 ? ` × ${l.quantity}` : ''}</span><span>${money(Math.round(l.quantity * l.unitPrice * 100) / 100)}</span></li>`).join('')}</ul>
+            <p class="price-total"><span>Paiement mensuel</span><span><strong>${money(p.monthly.recurringHt)}</strong> HTVA par mois<br><small>${money(p.monthly.recurringTtc)} TVAC</small></span></p>
+            <p class="price-total"><span>Paiement annuel (−${annualDiscount} %)</span><span><strong>${money(p.annual.recurringHt)}</strong> HTVA par an<br><small>${money(p.annual.recurringTtc)} TVAC</small></span></p>
+            <p class="module-note">Socle de la tranche de ${tier.start} à ${tier.end} utilisateurs.${tierText}</p>
+          </div>
+        </div>${p.note ? `
+        <p class="module-note">${esc(p.note)}</p>` : ''}
+      </article>`;
+  }).join('\n');
+  const body = `
+  <nav class="module-families" aria-label="Profils d’entreprise">
+    <div class="container">
+      <ul>
+        ${profils.map(p => `<li><a href="#${p.id}">${esc(p.title)}</a></li>`).join('\n        ')}
+        <li><a href="#tableau">Tableau récapitulatif</a></li>
+      </ul>
+    </div>
+  </nav>
+  <section class="section">
+    <div class="container module-pricing comparatif">
+      <p class="module-stamp">${esc(stamp)} Exemples calculés par le catalogue Keydy, sans l’option de reprise des données.</p>
+      ${catalog.subscriptionsOpen === true ? '' : '<p class="note">La souscription en ligne n’est pas encore ouverte. Pour vous abonner dès maintenant, <a href="contact.html?produit=suite&amp;demande=devis">demandez un devis</a>.</p>'}
+      <p>Ces ensembles sont des points de départ, pas des formules imposées : chaque module s’ajoute ou se retire, et le socle comprend toujours vos clients, leurs sites, leurs installations et vos devis.</p>
+${cards}
+      <h2 id="tableau">Tableau récapitulatif</h2>
+      <p>« Conseillé » : compris dans l’exemple chiffré. « En option » : utile selon votre activité, à ajouter dans le configurateur.</p>
+${matrix}
+      <p class="module-note">Les prix de tous les modules figurent dans la <a href="grille-tarifs.html">grille des tarifs</a>. Les réponses sur l’engagement, les données et KeydyApp sont dans les <a href="faq.html">questions fréquentes</a>.</p>
+    </div>
+  </section>`;
+  outputs.set('comparatif.html', page({
+    file: 'comparatif.html', title: 'Quel ensemble Keydy Suite pour mon entreprise ? | Keydy',
+    description: 'Chauffagiste seul, PME de techniciens, bureau d’études ou électricien : les modules Keydy Suite utiles à chaque profil et un exemple de prix calculé.',
+    h1: 'Quel ensemble pour mon entreprise ?', breadcrumb: '<a href="keydy-suite.html">Keydy Suite</a> / Quel ensemble choisir ?',
+    lead: 'Quatre profils d’entreprise, les modules qui leur servent et un exemple de prix mensuel et annuel calculé par le catalogue Keydy.', body
   }));
 }
 

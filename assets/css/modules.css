@@ -216,3 +216,58 @@
 .price-total span:last-child {
   text-align: right;
 }
+
+/* Questions fréquentes (faq.html) et choix d'un ensemble (comparatif.html), lot L2. */
+.faq-list {
+  align-items: start;
+}
+
+.faq-item h3 {
+  margin-bottom: 8px;
+  font-size: 1.08rem;
+}
+
+.faq-item p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.faq-item a {
+  color: #164b90;
+  text-decoration: underline;
+}
+
+.profil {
+  margin-top: 46px;
+  padding-top: 8px;
+}
+
+.profil > p {
+  color: var(--muted);
+}
+
+.profil .card h3 {
+  margin: 0 0 10px;
+}
+
+.profil-modules {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.profil-modules small {
+  color: var(--muted);
+}
+
+.profil-prix {
+  color: #164b90;
+  font-size: .9rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.comparatif-table td {
+  white-space: nowrap;
+}
