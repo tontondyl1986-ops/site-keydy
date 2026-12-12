@@ -81,7 +81,8 @@ document.addEventListener('DOMContentLoaded',()=>{
       message.value='Objet : '+subject+'\n\n'+body;
       prepared.hidden=false;
       status.textContent='Si la messagerie ne s’ouvre pas, copiez ce texte et envoyez-le à info@keydy.be.';
-      window.location.href='mailto:info@keydy.be?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      // Recette automatique : ne jamais ouvrir la messagerie du poste qui lance les tests.
+      if(document.documentElement.dataset.recetteSansCourrier!=='1')window.location.href='mailto:info@keydy.be?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
     });
     form.querySelector('[data-copy-request]').addEventListener('click',async()=>{
       try{

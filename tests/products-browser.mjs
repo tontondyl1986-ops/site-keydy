@@ -10,6 +10,10 @@ const output = process.env.KEYDY_SITE_SCREENSHOTS || 'site-smoke-output';
 await mkdir(output, { recursive: true });
 const channel = process.env.KEYDY_BROWSER_CHANNEL;
 const browser = await chromium.launch({ headless: true, ...(channel ? { channel } : {}) });
+// Les liens mailto ouvriraient la vraie messagerie du poste (Outlook) : la recette ne doit jamais le faire.
+const sansCourrier=()=>{document.documentElement.dataset.recetteSansCourrier='1';};
+const newContext=browser.newContext.bind(browser);
+browser.newContext=async(...args)=>{const c=await newContext(...args);await c.addInitScript(sansCourrier);return c;};
 const checks = [];
 const errors = [];
 const monthlyPrices = ['3,99 €', '4,99 €', '8,99 €'];

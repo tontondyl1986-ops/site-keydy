@@ -10,6 +10,10 @@ const out=process.env.KEYDY_SITE_SCREENSHOTS||'site-smoke-output';await mkdir(ou
 const catalog={revision:1,subscriptionsOpen:true,recurringPaymentRequired:true,subscriptionFlow:"SELF_SERVICE_V1",selfImportIncluded:true,assistedImportHt:1500,vatPercent:21,configuration:{prices:{SOCLE_1:100,USERS:20,STOCK:30,FOURNISSEURS:15},annualDiscount:20,includedUsers:0,moduleRules:{}},
   modules:[{key:'STOCK',label:'Stock & articles',required:[]},{key:'FOURNISSEURS',label:'Achats & fournisseurs',required:['STOCK']}]};
 const browser=await chromium.launch({headless:true,...(process.env.KEYDY_BROWSER_CHANNEL?{channel:process.env.KEYDY_BROWSER_CHANNEL}:{})});
+// Les liens mailto ouvriraient la vraie messagerie du poste (Outlook) : la recette ne doit jamais le faire.
+const sansCourrier=()=>{document.documentElement.dataset.recetteSansCourrier='1';};
+const newContext=browser.newContext.bind(browser);
+browser.newContext=async(...args)=>{const c=await newContext(...args);await c.addInitScript(sansCourrier);return c;};
 const results=[];
 async function intercept(context,mode={}){
   await context.route('**/*',async route=>{
