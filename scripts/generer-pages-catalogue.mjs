@@ -6,7 +6,7 @@
 //
 // Lecture seule : uniquement des GET sur /api/keydy/catalog et
 // /api/keydy/preview. Aucun montant n'est écrit à la main : prix, tranches
-// du socle, plafond d'utilisateurs, remise annuelle, TVA, option de reprise
+// du socle, plafond d'utilisateurs, remise annuelle, TVA
 // et exemples chiffrés viennent tous de l'API au moment de la génération.
 //
 // Le contenu rédactionnel est dans scripts/catalogue-modules.mjs. Si l'API
@@ -337,7 +337,7 @@ ${familyTables}
         <li>TVA de ${vat} % en sus des montants HTVA.</li>
         ${catalog.recurringPaymentRequired === true ? '<li>L’abonnement se renouvelle et est prélevé automatiquement tant qu’il n’est pas résilié.</li>' : ''}
         <li>Aucun frais de mise en service obligatoire pour un abonnement souscrit en ligne.</li>
-        ${Number.isFinite(catalog.assistedImportHt) ? `<li>Reprise de vos données existantes : prestation de Keydy, en option, ${money(catalog.assistedImportHt)} HTVA, facturée une seule fois. <a href="contact.html?produit=suite">Contactez-nous</a> pour en parler.</li>` : '<li>Reprise de vos données existantes : <a href="contact.html?produit=suite">contactez-nous</a>.</li>'}
+        <li>Reprise de vos données existantes : vous la faites vous-même, sans frais, avec l’import guidé (modèles Excel, ou export Excel ou CSV de votre ancien logiciel).</li>
         <li>Offre en ligne réservée aux entreprises établies en Belgique ; pour un autre pays, <a href="contact.html?produit=suite&amp;demande=devis">demandez un devis</a>.</li>
       </ul>
 
@@ -368,7 +368,7 @@ ${familyTables}
 {
   const sections = faq({
     money, tiers, userPrice, includedUsers, maxUsers, annualDiscount, vat,
-    assistedImportHt: catalog.assistedImportHt, selfImportIncluded: catalog.selfImportIncluded === true,
+    selfImportIncluded: catalog.selfImportIncluded === true,
     recurringPaymentRequired: catalog.recurringPaymentRequired === true,
     subscriptionsOpen: catalog.subscriptionsOpen === true, freeTrialAvailable: catalog.freeTrialAvailable === true,
     sameDayModuleChange: catalog.selfService?.moduleChangeEffect === 'SAME_DAY_PRORATA',
@@ -487,7 +487,7 @@ ${sections.map((s, i) => `  <section class="section${i % 2 ? ' alt' : ''} faq-se
   </nav>
   <section class="section">
     <div class="container module-pricing comparatif">
-      <p class="module-stamp">${esc(stamp)} Exemples calculés par le catalogue Keydy, sans l’option de reprise des données.</p>
+      <p class="module-stamp">${esc(stamp)} Exemples calculés par le catalogue Keydy.</p>
       ${catalog.subscriptionsOpen === true ? '' : '<p class="note">La souscription en ligne n’est pas encore ouverte. Pour vous abonner dès maintenant, <a href="contact.html?produit=suite&amp;demande=devis">demandez un devis</a>.</p>'}
       <p>Ces ensembles sont des points de départ, pas des formules imposées : chaque module s’ajoute ou se retire, et le socle comprend toujours vos clients, leurs sites, leurs installations et vos devis.</p>
 ${cards}

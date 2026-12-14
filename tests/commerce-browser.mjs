@@ -7,7 +7,7 @@ const {chromium}=require(process.env.KEYDY_PLAYWRIGHT_MODULE||'playwright');
 const base=new URL(process.env.KEYDY_SITE_TEST_URL||'http://127.0.0.1:18745');
 assert.ok(['127.0.0.1','localhost'].includes(base.hostname),'Only a local static test server is allowed');
 const out=process.env.KEYDY_SITE_SCREENSHOTS||'site-smoke-output';await mkdir(out,{recursive:true});
-const catalog={revision:1,subscriptionsOpen:true,recurringPaymentRequired:true,subscriptionFlow:"SELF_SERVICE_V1",selfImportIncluded:true,assistedImportHt:1500,vatPercent:21,configuration:{prices:{SOCLE_1:100,USERS:20,STOCK:30,FOURNISSEURS:15},annualDiscount:20,includedUsers:0,moduleRules:{}},
+const catalog={revision:1,subscriptionsOpen:true,recurringPaymentRequired:true,subscriptionFlow:"SELF_SERVICE_V1",selfImportIncluded:true,vatPercent:21,configuration:{prices:{SOCLE_1:100,USERS:20,STOCK:30,FOURNISSEURS:15},annualDiscount:20,includedUsers:0,moduleRules:{}},
   modules:[{key:'STOCK',label:'Stock & articles',required:[]},{key:'FOURNISSEURS',label:'Achats & fournisseurs',required:['STOCK']}]};
 const browser=await chromium.launch({headless:true,...(process.env.KEYDY_BROWSER_CHANNEL?{channel:process.env.KEYDY_BROWSER_CHANNEL}:{})});
 // Les liens mailto ouvriraient la vraie messagerie du poste (Outlook) : la recette ne doit jamais le faire.
@@ -29,7 +29,7 @@ async function intercept(context,mode={}){
       const modules=(url.searchParams.get('modules')||'').split(',').filter(Boolean);
       const lines=[{code:'SOCLE',label:'Socle Keydy',quantity:1,unitPrice:100},{code:'USERS',label:'Utilisateurs',quantity:users,unitPrice:20},...modules.map(key=>({code:key,label:catalog.modules.find(m=>m.key===key).label,quantity:1,unitPrice:catalog.configuration.prices[key]}))];
       const monthlyHt=lines.reduce((s,c)=>s+c.quantity*c.unitPrice,0),recurringHt=Math.round(monthlyHt*(annual?12*.8:1)*100)/100;
-      const recurringVat=Math.round(recurringHt*.21*100)/100;const setupHt=mode.wrongFee?500:url.searchParams.get('assistedImport')==='true'?1500:0;
+      const recurringVat=Math.round(recurringHt*.21*100)/100;const setupHt=mode.wrongFee?500:0;
       if(mode.race&&users===4)await new Promise(r=>setTimeout(r,700));
       return route.fulfill({contentType:'application/json',headers:{'access-control-allow-origin':'*'},
         body:JSON.stringify({revision:mode.revised&&users===4?2:mode.annualRevision&&annual&&users===4?2:1,monthlyHt,lines,recurringHt,recurringVat,recurringTtc:Math.round((recurringHt+recurringVat)*100)/100,setupHt,setupVat:setupHt*.21,setupTtc:setupHt*1.21})});
@@ -49,19 +49,19 @@ try{
     await page.locator('input[value="FOURNISSEURS"]').check();await page.locator('#continue:enabled').waitFor();
     assert.equal(await page.locator('input[value="STOCK"]').isChecked(),true);
     await page.locator('input[value="STOCK"]').click();assert.equal(await page.locator('input[value="STOCK"]').isChecked(),true);
-    await page.locator('#assisted-import').check();await page.locator('#continue:enabled').waitFor();assert.match(await page.locator('#price-summary').innerText(),/1[\s\u00a0\u202f]?500/);
+    assert.equal(await page.locator('#assisted-import').count(),0);assert.doesNotMatch(await page.locator('#price-summary').innerText(),/Reprise par Keydy/);
     await page.locator('#annual').check();await page.locator('#continue:enabled').waitFor();
     assert.equal(await page.locator('.cycle-choice').count(),2);assert.equal(await page.locator('[data-cycle=annual]').getAttribute('aria-pressed'),'true');
     await page.locator('[data-cycle=monthly]').click();await page.locator('[data-cycle=monthly][aria-pressed=true]').waitFor();assert.equal(await page.locator('#annual').isChecked(),false);
     await page.locator('[data-cycle=annual]').click();await page.locator('[data-cycle=annual][aria-pressed=true]').waitFor();
     const text=await page.locator('#price-summary').innerText();assert.ok(text.includes('Socle Keydy'));assert.ok(text.includes('Utilisateurs'));assert.ok(text.includes('HTVA'));assert.ok(text.includes('TTC'));
-    await page.reload();await page.locator('#continue:enabled').waitFor();assert.equal(await page.locator('input[value="FOURNISSEURS"]').isChecked(),true);assert.equal(await page.locator('#annual').isChecked(),true);assert.equal(await page.locator('#assisted-import').isChecked(),true);
+    await page.reload();await page.locator('#continue:enabled').waitFor();assert.equal(await page.locator('input[value="FOURNISSEURS"]').isChecked(),true);assert.equal(await page.locator('#annual').isChecked(),true);
     await page.locator('#module-search').fill('impossible');assert.equal(await page.locator('.module-choice:visible').count(),0);assert.match(await page.locator('#search-result').innerText(),/Aucun module/);
     await page.locator('#module-search').fill('');assert.equal(await page.locator('#modules .module-choice:visible').count(),2);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,label+' must not overflow horizontally');
     await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(out,'saas-site-'+label+'.png'),fullPage:true});
     await page.locator('#continue').click();await page.waitForURL('https://keydy.be/souscription-keydy?**');
-    const target=new URL(page.url());assert.equal(target.searchParams.get('users'),'3');assert.equal(target.searchParams.get('annual'),'true');assert.equal(target.searchParams.get('assistedImport'),'true');assert.equal(target.searchParams.has('amount'),false);assert.deepEqual(errors,[]);
+    const target=new URL(page.url());assert.equal(target.searchParams.get('users'),'3');assert.equal(target.searchParams.get('annual'),'true');assert.equal(target.searchParams.has('assistedImport'),false);assert.equal(target.searchParams.has('amount'),false);assert.deepEqual(errors,[]);
     results.push({label,width,height,dependencies:true,restore:true,search:true,itemizedPrices:true,handoff:true,horizontalOverflow:false});
     await page.goto(new URL('index.html',base).href);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'home '+label+' overflow');
     await page.screenshot({path:path.join(out,'home-'+label+'.png'),fullPage:true});

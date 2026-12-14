@@ -18,8 +18,9 @@
 //    résiliable sans préavis ; changement de modules le jour même, au prorata,
 //    repris sur la facture suivante ; hébergement chez Hostinger ; données
 //    gardées 30 jours après la résiliation puis supprimées ; support à
-//    info@keydy.be ; KeydyApp sur Android uniquement ; reprise des données =
-//    prestation (pas de promesse d'import autonome sur le site) ;
+//    info@keydy.be ; KeydyApp sur Android uniquement ; reprise des données :
+//    import Excel ou CSV guidé, fait par le client, inclus (la prestation à
+//    1 500 EUR est retirée le 14/12/2026, décision du 11/12) ;
 //  - KeydyApp : minSdk 26 (Android 8.0), Testo 300 en Bluetooth ;
 //  - site : facturation-electronique-peppol.html, sources-donnees.html,
 //    confidentialite.html, catalogue-modules.mjs.
@@ -30,7 +31,7 @@
 // tant que le catalogue répond freeTrialAvailable=false.
 
 export function faq(c) {
-  const {money, tiers, userPrice, includedUsers, maxUsers, annualDiscount, vat, assistedImportHt,
+  const {money, tiers, userPrice, includedUsers, maxUsers, annualDiscount, vat,
     recurringPaymentRequired, subscriptionsOpen, freeTrialAvailable, freeTrialDays, modulesCount, perUserModules, sameDayModuleChange} = c;
   const tierText = tiers.map(t => `${money(t.price)} de ${t.start} à ${t.end} utilisateurs`).join(', ');
   const devis = '<a href="contact.html?produit=suite&amp;demande=devis">demandez un devis</a>';
@@ -52,7 +53,7 @@ export function faq(c) {
         {q: 'Les prix affichés comprennent-ils la TVA ?',
           a: `<p>Non. Les prix sont hors TVA ; la TVA de ${vat} % s’y ajoute pour une entreprise belge. Pour une autre situation fiscale, ${devis}.</p>`},
         {q: 'Y a-t-il des frais de mise en service ?',
-          a: `<p>Pas pour un abonnement souscrit en ligne : aucun frais de mise en service n’est obligatoire.${Number.isFinite(assistedImportHt) ? ` Si vous souhaitez que Keydy reprenne vos données existantes, l’option coûte ${money(assistedImportHt)} HTVA, facturés une seule fois.` : ''}</p>`},
+          a: `<p>Pas pour un abonnement souscrit en ligne : aucun frais de mise en service. Vous reprenez vous-même vos données existantes avec l’import guidé, inclus dans l’abonnement.</p>`},
         {q: 'Comment se fait le paiement ?',
           a: `<p>Le paiement se fait en ligne, par Stripe : vous choisissez la carte bancaire ou la domiciliation SEPA.${recurringPaymentRequired ? ' Les échéances suivantes sont ensuite prélevées automatiquement avec le même moyen de paiement : votre accord explicite au prélèvement est demandé au moment de souscrire.' : ''}</p><!-- à confirmer : envoi des factures d'abonnement par Peppol. -->`},
         {q: 'L’abonnement est-il déductible fiscalement ?',
@@ -132,9 +133,7 @@ export function faq(c) {
       id: 'demarrage', kicker: 'Mise en route', title: 'Reprise de vos données',
       questions: [
         {q: 'Comment reprendre mes clients et mes installations ?',
-          a: Number.isFinite(assistedImportHt)
-            ? `<p>La reprise de vos données existantes est une prestation de Keydy : <a href="contact.html?produit=suite">contactez-nous</a> pour en parler. Elle est proposée en option au moment de souscrire, pour ${money(assistedImportHt)} HTVA, facturés une seule fois. Une reprise complémentaire après la mise en service se fait sur devis.</p><!-- à confirmer : périmètre exact de la reprise à ${assistedImportHt} € (fichiers acceptés, volumes, délai). -->`
-            : `<p>La reprise de vos données existantes est une prestation de Keydy : ${devis}.</p>`}
+          a: '<p>Vous les reprenez vous-même, sans frais, dans Keydy : menu Importer mes données. Déposez nos modèles Excel remplis, ou l’export Excel ou CSV de votre ancien logiciel tel quel : les noms de colonnes courants sont reconnus (code client, code postal, n° de TVA, GSM…). Un aperçu montre chaque ligne et ce qui est à corriger ; rien n’est ajouté avant votre confirmation. L’ordre : les clients, puis les sites, puis les installations ; les articles à tout moment. Une question ? Écrivez à <a href="mailto:info@keydy.be">info@keydy.be</a>.</p>'}
       ]
     },
     {

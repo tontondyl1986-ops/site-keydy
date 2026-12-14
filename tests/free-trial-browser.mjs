@@ -11,7 +11,7 @@ const sansCourrier=()=>{document.documentElement.dataset.recetteSansCourrier='1'
 const newContext=browser.newContext.bind(browser);
 browser.newContext=async(...args)=>{const c=await newContext(...args);await c.addInitScript(sansCourrier);return c;};
 const checks=[],errors=[];
-const catalog={revision:1,subscriptionsOpen:true,freeTrialDays:30,freeTrialAvailable:true,freeTrialUrl:'/essai-gratuit',recurringPaymentRequired:true,subscriptionFlow:'SELF_SERVICE_V1',selfImportIncluded:true,assistedImportHt:1500,vatPercent:21,
+const catalog={revision:1,subscriptionsOpen:true,freeTrialDays:30,freeTrialAvailable:true,freeTrialUrl:'/essai-gratuit',recurringPaymentRequired:true,subscriptionFlow:'SELF_SERVICE_V1',selfImportIncluded:true,vatPercent:21,
  configuration:{prices:{SOCLE_1:100,USERS:20,STOCK:30,FOURNISSEURS:15},annualDiscount:20,includedUsers:0,moduleRules:{}},modules:[{key:'STOCK',label:'Stock & articles',required:[]},{key:'FOURNISSEURS',label:'Achats & fournisseurs',required:['STOCK']}]};
 async function context(mode={}) {
  const c=await browser.newContext({viewport:mode.mobile?{width:390,height:844}:{width:1440,height:1000}});
@@ -24,7 +24,7 @@ async function context(mode={}) {
   if(u.origin==='https://keydy.be'&&u.pathname==='/api/keydy/preview'){
    const users=Number(u.searchParams.get('users')),annual=u.searchParams.get('annual')==='true',selected=(u.searchParams.get('modules')||'').split(',').filter(Boolean);
    const lines=[{code:'SOCLE',label:'Socle',quantity:1,unitPrice:100},{code:'USERS',label:'Utilisateurs',quantity:users,unitPrice:20},...selected.map(key=>({code:key,label:key,quantity:1,unitPrice:catalog.configuration.prices[key]}))];
-   const monthlyHt=lines.reduce((sum,c)=>sum+c.quantity*c.unitPrice,0),recurringHt=monthlyHt*(annual?9.6:1),recurringVat=recurringHt*.21,setupHt=u.searchParams.get('assistedImport')==='true'?1500:0;
+   const monthlyHt=lines.reduce((sum,c)=>sum+c.quantity*c.unitPrice,0),recurringHt=monthlyHt*(annual?9.6:1),recurringVat=recurringHt*.21,setupHt=0;
    return r.fulfill({contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({revision:1,lines,monthlyHt,recurringHt,recurringVat,recurringTtc:recurringHt+recurringVat,setupHt,setupVat:setupHt*.21,setupTtc:setupHt*1.21})});
   }
   return r.abort();
