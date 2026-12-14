@@ -172,7 +172,8 @@ function article({ id, title, priceHtml, intro, items, requires = '', note, link
           </ul>${requires}${note ? `
           <p class="module-note">${esc(note)}</p>` : ''}${link ? `
           <p class="module-note"><a href="${esc(link.href)}">${esc(link.label)} →</a></p>` : ''}${example ? `
-          <p class="feature-example"><strong>Exemple</strong> ${esc(example)}</p>` : ''}
+          <p class="feature-example"><strong>Exemple</strong> ${esc(example)}</p>` : ''}${media ? '' : `
+          <p class="module-note module-media-slot" data-media-slot="${id}">Capture et vidéo de ce module en préparation. En attendant, suivez la <a href="voir-keydy.html">visite guidée de Keydy</a>.</p>`}
         </div>${visual(media)}
       </article>`;
 }
@@ -196,7 +197,7 @@ const sourcesBox = `
       <div class="section-head"><span class="kicker">Sources des données</span><h2>D’où viennent les données produits</h2></div>
       <div class="grid-2">
         <article class="card"><span class="tag">Disponible</span><h3>Base des produits PEB (epbd.be)</h3><p>Keydy sait importer la base publique des produits PEB dans sa bibliothèque de produits, utilisée par KeydyCAD (en préparation).</p></article>
-        <article class="card"><span class="tag">Prévu</span><h3>Base européenne EPREL</h3><p>Le raccordement à la base européenne des produits à étiquetage énergétique est prévu. Il n’est pas encore disponible.</p></article>
+        <article class="card"><span class="tag">Raccordée</span><h3>Base européenne EPREL</h3><p>Keydy reprend dans sa bibliothèque d’appareils les fiches de la base européenne des produits à étiquetage énergétique (chaudières, pompes à chaleur, chauffe-eau, ballons, poêles, climatiseurs), en citant leur source.</p></article>
       </div>
       <p class="module-note"><a href="sources-donnees.html">Toutes les sources des données →</a></p>
     </div>
@@ -370,6 +371,7 @@ ${familyTables}
     assistedImportHt: catalog.assistedImportHt, selfImportIncluded: catalog.selfImportIncluded === true,
     recurringPaymentRequired: catalog.recurringPaymentRequired === true,
     subscriptionsOpen: catalog.subscriptionsOpen === true, freeTrialAvailable: catalog.freeTrialAvailable === true,
+    sameDayModuleChange: catalog.selfService?.moduleChangeEffect === 'SAME_DAY_PRORATA',
     freeTrialDays: catalog.freeTrialDays, modulesCount: available.size,
     perUserModules: [...available.values()].filter(m => m.perUser).map(m => m.label)
   });

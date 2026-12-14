@@ -67,4 +67,6 @@
   <url><loc>https://www.keydy.be/tarifs.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.keydy.be/comparatif.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.keydy.be/faq.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.keydy.be/voir-keydy.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.keydy.be/abonnement.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

@@ -31,7 +31,7 @@
 
 export function faq(c) {
   const {money, tiers, userPrice, includedUsers, maxUsers, annualDiscount, vat, assistedImportHt,
-    recurringPaymentRequired, subscriptionsOpen, freeTrialAvailable, freeTrialDays, modulesCount, perUserModules} = c;
+    recurringPaymentRequired, subscriptionsOpen, freeTrialAvailable, freeTrialDays, modulesCount, perUserModules, sameDayModuleChange} = c;
   const tierText = tiers.map(t => `${money(t.price)} de ${t.start} à ${t.end} utilisateurs`).join(', ');
   const devis = '<a href="contact.html?produit=suite&amp;demande=devis">demandez un devis</a>';
 
@@ -67,7 +67,9 @@ export function faq(c) {
         {q: 'Comment résilier mon abonnement ?',
           a: '<p>L’administrateur résilie en ligne, dans Mon abonnement, rubrique Paiements et contrat. L’écran affiche la date de fin de la période payée avant votre confirmation. Vous gardez l’accès jusqu’à cette date, sans préavis supplémentaire. Il n’y a pas de remboursement automatique de la période en cours. Vous pouvez annuler la résiliation avant la date de fin.</p>'},
         {q: 'Puis-je ajouter ou retirer des modules en cours d’abonnement ?',
-          a: '<p>Oui, dans Mon abonnement, rubrique Modules et réglages. Keydy affiche le nouveau prix avant que vous acceptiez. Le changement prend effet le jour même : le montant est calculé au prorata des jours utilisés et repris sur votre facture suivante. Les données d’un module retiré sont conservées.</p>'},
+          a: '<p>Oui, dans Mon abonnement, rubrique Modules et réglages. Keydy affiche le nouveau prix avant que vous acceptiez. ' + (sameDayModuleChange
+            ? 'Le changement prend effet le jour même : le montant est calculé au prorata des jours restants et repris sur votre facture suivante.'
+            : 'Le changement prend effet le 1er du mois qui suit votre accord.') + ' Les données d’un module retiré sont conservées.</p>'},
         {q: 'Puis-je changer le nombre d’utilisateurs ?',
           a: `<p>Oui. Un ajout se fait par un changement d’abonnement, avec son prix et sa date d’effet. Désactiver le compte d’un collaborateur conserve ses données, mais ne réduit pas à lui seul le nombre de licences facturées : la réduction prend effet à la fin de la période payée. En ligne, l’abonnement va jusqu’à ${maxUsers} utilisateurs ; au-delà, ${devis}.</p>`},
         {q: 'Les prix peuvent-ils augmenter ?',
@@ -147,9 +149,9 @@ export function faq(c) {
         {q: 'Existe-t-il un essai gratuit ?',
           a: freeTrialAvailable === true
             ? `<p>Oui : l’essai dure ${freeTrialDays} jours, sans carte bancaire. Les conditions sont détaillées sur la page <a href="essai-gratuit.html">essai gratuit</a>.</p>`
-            : '<p>Pas pour le moment. Pour découvrir Keydy, regardez la <a href="demonstration.html">vidéo</a> et le détail des <a href="modules.html">modules</a>, ou <a href="contact.html?produit=suite">posez-nous vos questions</a>.</p>'},
+            : '<p>Pas pour le moment. Pour découvrir Keydy, suivez la <a href="voir-keydy.html">visite guidée</a>, regardez la <a href="demonstration.html">vidéo</a> et le détail des <a href="modules.html">modules</a>, ou <a href="contact.html?produit=suite">posez-nous vos questions</a>.</p>'},
         {q: 'D’où viennent les données produits utilisées par Keydy ?',
-          a: '<p>Keydy sait importer la base publique des produits PEB publiée sur epbd.be : c’est disponible. Cette bibliothèque sert aux outils KeydyCAD, encore en préparation. Le raccordement à la base européenne EPREL des produits à étiquetage énergétique, comme les chaudières et les pompes à chaleur, est prévu, mais pas encore disponible. Voir les <a href="sources-donnees.html">sources des données</a>.</p>'}
+          a: '<p>Keydy sait importer la base publique des produits PEB publiée sur epbd.be : c’est disponible. Keydy est aussi raccordé à la base européenne EPREL des produits à étiquetage énergétique : sa bibliothèque d’appareils en reprend les fiches (chaudières, pompes à chaleur, chauffe-eau, ballons, poêles, climatiseurs), en citant la source. Cette bibliothèque sert aux outils KeydyCAD, encore en préparation. Voir les <a href="sources-donnees.html">sources des données</a>.</p>'}
       ]
     }
   ];
