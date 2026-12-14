@@ -37,7 +37,8 @@ export function renderSiteHeader(page = 'index.html') {
         </ul>
       </details>
       ${link('a-propos.html', 'À propos')}
-      ${link('contact.html', 'Démo Keydy Suite')}
+      ${link('voir-keydy.html', 'Voir Keydy')}
+      <a href="${href('abonnement.html')}" class="btn btn-primary btn-sm site-sales-cta${current === 'abonnement.html' ? ' active' : ''}" data-sales-cta hidden>Essayer / S’abonner</a>
       ${link(login, 'Connexion', 'btn btn-secondary btn-sm')}
     </nav>
   </div>
@@ -55,14 +56,16 @@ export function renderSiteFooter(page = 'index.html') {
       ['comparatif.html', 'Quel ensemble choisir ?'],
       ['faq.html', 'Questions fréquentes'],
       ['aide.html', 'Centre d’aide'],
+      ['voir-keydy.html', 'Voir Keydy : visite guidée'],
       ['demonstration.html', 'Vidéo de Keydy Suite'],
+      ['abonnement.html', 'S’abonner à Keydy Suite'],
       ['logiciel-chauffagiste.html', 'Logiciel chauffagiste'],
       ['facturation-electronique-peppol.html', 'Facturation Peppol'],
       ['sources-donnees.html', 'Sources des données']
     ]],
     ['Keydy', [
       ['a-propos.html', 'À propos'],
-      ['contact.html', 'Démo et contact Keydy Suite'],
+      ['contact.html', 'Contact'],
       [login, 'Connexion'],
       ['confidentialite.html', 'Confidentialité'],
       ['conditions-generales.html', 'Conditions générales']
@@ -77,7 +80,7 @@ export function renderSiteFooter(page = 'index.html') {
         <ul class="footer-links">${links.map(([target, label]) => `<li><a href="${href(target)}">${label}</a></li>`).join('')}</ul>
       </div>`).join('\n      ')}
     </nav>
-    <div class="footer-bottom">© 2026 Keydy · Belgique · <a href="mailto:info@keydy.be">info@keydy.be</a><br><a href="${href('sources-donnees.html')}">Données produits</a> : base des produits PEB (epbd.be) — disponible · base européenne EPREL des produits à étiquetage énergétique — prévu</div>
+    <div class="footer-bottom">© 2026 Keydy · Belgique · <a href="mailto:info@keydy.be">info@keydy.be</a><br><a href="${href('sources-donnees.html')}">Données produits</a> : base européenne EPREL des produits à étiquetage énergétique · base des produits PEB (epbd.be)</div>
   </div>
 </footer>`;
 }

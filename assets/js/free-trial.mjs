@@ -1,7 +1,10 @@
 import {normalize,unavailableModules} from './commerce.mjs';
 
 export function trialAvailable(catalog){
-  return catalog?.freeTrialDays===30&&catalog.freeTrialAvailable===true&&catalog.subscriptionsOpen===true&&catalog.freeTrialUrl==='/essai-gratuit'&&Array.isArray(catalog.modules);
+  // Essai et vente séparés (11/12/2026) : un serveur récent publie « selfService » et l'essai a son propre réglage.
+  // Un ancien serveur liait l'essai à la vente : on garde alors l'ancienne règle.
+  const separated=catalog?.selfService!==undefined&&catalog?.selfService!==null;
+  return catalog?.freeTrialDays===30&&catalog.freeTrialAvailable===true&&(separated||catalog.subscriptionsOpen===true)&&catalog.freeTrialUrl==='/essai-gratuit'&&Array.isArray(catalog.modules);
 }
 export function trialConfigurationUrl(base,selected,catalog){
   const target=new URL('/essai-gratuit',base);
@@ -32,7 +35,7 @@ export async function initFreeTrial(document,fetcher=globalThis.fetch){
     try{
       const r=await fetcher(new URL('/api/keydy/catalog',base),{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(12000)});
       if(!r.ok)throw new Error();catalog=await r.json();
-      if(status)status.textContent=trialAvailable(catalog)?'Essai disponible · 30 jours après activation · jusqu’à 3 utilisateurs · aucune carte bancaire.':'Les inscriptions aux essais ne sont pas encore disponibles sur cette version de Keydy. Vous pouvez nous contacter pour une démonstration.';
+      if(status)status.textContent=trialAvailable(catalog)?'Essai disponible · 30 jours après activation · jusqu’à 3 utilisateurs · aucune carte bancaire.':'L’essai gratuit n’est pas encore ouvert. Suivez la visite guidée et la vidéo, ou écrivez-nous à info@keydy.be.';
     }catch(ignored){if(status)status.textContent='Impossible de vérifier l’ouverture des essais. Réessayez ou contactez info@keydy.be.';}
     update();
   }

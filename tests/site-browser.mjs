@@ -31,7 +31,9 @@ try {
     const nav = navigation(page);
     assert.equal(await nav.getByRole('link', { name: 'Accueil', exact: true }).getAttribute('href'), 'index.html');
     assert.equal(await nav.getByRole('link', { name: 'À propos', exact: true }).getAttribute('href'), 'a-propos.html');
-    assert.equal(await nav.getByRole('link', { name: 'Démo Keydy Suite', exact: true }).getAttribute('href'), 'contact.html');
+    assert.equal(await nav.getByRole('link', { name: 'Voir Keydy', exact: true }).getAttribute('href'), 'voir-keydy.html');
+    // Catalogue injoignable pendant le test : « Essayer / S’abonner » ne doit rien promettre.
+    assert.equal(await nav.locator('[data-sales-cta]').isVisible(), false, file + ' › bouton de vente caché');
     assert.equal(await nav.getByRole('link', { name: 'Connexion', exact: true }).getAttribute('href'), 'https://keydy.be/login');
     await nav.locator('summary').click();
     for (const name of ['Tous les produits', 'Keydy Suite', 'Keydy Time', 'Keydy Wallet']) {
