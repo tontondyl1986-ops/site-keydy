@@ -10,19 +10,35 @@
 //
 // Règles de rédaction : aucun nom de vrai client, aucune promesse d'essai,
 // « devis PDF » et jamais le nom d'un logiciel tiers de devis.
+//
+// Lots de livraison (15/12/2026). K1 = production de KeydyWeb du 15/12 (nouvelle
+// interface, reprise des lignes d'un autre devis, calcul VMC, recherche globale,
+// vignettes d'images dans la fenêtre de discussion). Les textes des lots suivants
+// sont déjà écrits ici mais NE S'AFFICHENT PAS tant que leur lot n'est pas dans
+// LOTS_EN_PRODUCTION : K2a (web), K2b (KeydyApp 2.3.113), KA (Keydy Assistant).
+// Pour publier un lot : l'ajouter APRÈS son déploiement, puis
+// `npm run catalogue:pages` et relire les pages générées.
+// Aucune promesse publique d'une fonction non livrée.
+const LOTS_EN_PRODUCTION = new Set(['K1']);
+/** Puce(s) affichée(s) seulement quand le lot est en production. */
+const si = (lot, ...textes) => (LOTS_EN_PRODUCTION.has(lot) ? textes : []);
+/** Phrase ajoutée à un texte seulement quand le lot est en production. */
+const siTexte = (lot, texte) => (LOTS_EN_PRODUCTION.has(lot) ? texte : '');
 
 export const socle = {
   title: 'Socle Keydy',
   intro: 'La base commune de chaque abonnement : vos clients, leurs sites, leurs installations et vos devis, dans un même espace.',
   items: [
     'Clients, sites et installations : coordonnées, contacts, équipements et historique du dossier.',
-    'Devis : lignes, options, document PDF, envoi et signature en ligne.'
+    'Devis : lignes, options, document PDF, envoi et signature en ligne.',
+    'Un menu rangé en familles de couleur et, dans l’en-tête, une recherche globale (loupe ou Ctrl+K) : clients, sites, devis et, selon vos modules, factures et interventions, aussi par leur numéro.'
   ],
   note: 'La facturation et les autres modules ne sont compris que s’ils sont souscrits.',
   media: [
     {id: 'clients', title: 'Clients, contacts et sites', image: 'assets/img/modules/clients.webp', alt: 'Fiche client et coordonnées dans Keydy', video: 'assets/video/clients.mp4?v=3',
       intro: 'Retrouvez les personnes à joindre et les lieux où intervenir à partir d’une fiche client.',
-      items: ['Recherche du client, de ses coordonnées et de ses contacts.', 'Plusieurs sites par client, avec une adresse d’intervention distincte de celle de facturation.', 'Interventions et documents liés au dossier.'],
+      items: ['Recherche du client, de ses coordonnées et de ses contacts.', 'Plusieurs sites par client, avec une adresse d’intervention distincte de celle de facturation.', 'Interventions et documents liés au dossier.',
+        ...si('K2a', 'Alerte sur la fiche, au choix : consigne importante (un rappel pour l’équipe) ou ne plus intervenir.')],
       example: 'Enregistrez un syndic avec son adresse de facturation, puis rattachez-lui chacun des immeubles à entretenir.'},
     {id: 'installations', title: 'Installations et équipements', image: 'assets/img/modules/installations.webp', alt: 'Fiche technique d’une installation avec sa marque et son modèle', video: 'assets/video/installations.mp4?v=3',
       intro: 'Consultez la fiche technique de l’appareil sur lequel vous allez intervenir.',
@@ -30,7 +46,7 @@ export const socle = {
       example: 'Retrouvez la référence et le numéro de série de la chaudière du deuxième bâtiment avant de préparer la visite.'},
     {id: 'devis', title: 'Devis', image: 'assets/img/modules/devis.webp', alt: 'Liste des devis avec le client, le sujet, le responsable et les montants', video: 'assets/video/devis.mp4?v=3',
       intro: 'Préparez une offre à partir du dossier client et suivez sa décision.',
-      items: ['Articles, quantités, prix et taux de TVA, depuis le catalogue ou en saisie libre.', 'Relecture du devis PDF avant l’envoi au client.', 'Lien de signature électronique et suivi de l’état du devis.'],
+      items: ['Articles, quantités, prix et taux de TVA, depuis le catalogue ou en saisie libre.', 'Reprise de tout ou partie des lignes d’un autre devis, à la suite ou à la place, sans changer le numéro du devis ouvert.', 'Relecture du devis PDF avant l’envoi au client.', 'Lien de signature électronique et suivi de l’état du devis.'],
       example: 'Chiffrez le remplacement d’un circulateur, vérifiez le PDF et retrouvez le devis signé dans le dossier.'}
   ]
 };
@@ -39,7 +55,8 @@ export const utilisateurs = {
   title: 'Utilisateurs KeydyWeb et KeydyApp',
   items: [
     'Un compte par personne, valable au bureau (KeydyWeb) et sur Android (KeydyApp), sans double licence.',
-    'Les fonctions accessibles dépendent du rôle de la personne et des modules souscrits.'
+    'Les fonctions accessibles dépendent du rôle de la personne et des modules souscrits.',
+    ...si('K2a', 'Menu réglable par chacun : fixe, repliable ou ouvert au survol.', 'Après chaque mise à jour, une fenêtre « Quoi de neuf » adaptée au rôle de chacun, et l’historique des nouveautés dans l’aide.')
   ]
 };
 
@@ -60,7 +77,8 @@ export const familles = [
         items: ['Dossiers terrain : rendez-vous, client, site et installation.',
           'Rapports : travaux réalisés, travaux à prévoir, articles, main-d’œuvre et photos.',
           'Signatures du client et du technicien, clôture et bon de travail.',
-          'Enregistrement local des opérations prises en charge, puis synchronisation au retour du réseau.'],
+          'Enregistrement local des opérations prises en charge, puis synchronisation au retour du réseau.',
+          ...si('K2b', 'Agenda : description, installation, téléphone et commune visibles sur chaque rendez-vous, et compteur des rendez-vous du jour.', 'Matériel noté en quantités sur la tablette ; les prix restent gérés au bureau.')],
         note: 'KeydyApp s’installe sur Android à partir d’un fichier APK téléchargé depuis votre compte Keydy. Les attestations, le pointage, les congés et la messagerie suivent leurs propres modules.',
         example: 'Consultez le dossier avant de partir, ajoutez une photo et le rapport sur place, puis vérifiez leur envoi.',
         media: {image: 'assets/img/modules/keydyapp-parcours-illustre.png', alt: 'Parcours illustré de KeydyApp, de la consultation de l’agenda à la synchronisation du rapport', video: 'assets/video/keydyapp.mp4?v=3'}},
@@ -116,7 +134,9 @@ export const familles = [
           'Balance et préparation de la déclaration TVA.',
           'Journal comptable, plan de comptes et contrôles de période.',
           'Rapprochement des paiements avec les factures.',
-          'Exports comptables, dont WinBooks, BOB et Winauditor.'],
+          'Exports comptables, dont WinBooks, BOB et Winauditor.',
+          'Accès nominatif de votre comptable, avec les droits que vous lui donnez : il consulte les pièces et leurs justificatifs, la TVA de la période, vous laisse ses remarques et télécharge l’archive des périodes verrouillées.',
+          ...si('K2a', 'Aperçu en lecture seule du portail tel que votre comptable le voit.')],
         note: 'La vérification comptable reste à la charge du professionnel.'},
       {key: 'REPORTS', intro: 'Consultez les indicateurs de gestion tirés de vos données.',
         items: ['Chiffre d’affaires mensuel, principaux clients et débiteurs.',
@@ -140,7 +160,8 @@ export const familles = [
         items: ['Fiches employés, coordonnées et informations professionnelles.',
           'Horaire de travail par jour, avec les pauses et les jours de repos.',
           'Droits d’accès et modules accessibles pour chaque collaborateur.',
-          'Validation des congés de l’équipe lorsque Congés & absences est aussi souscrit.']},
+          'Validation des congés de l’équipe lorsque Congés & absences est aussi souscrit.',
+          ...si('K2a', 'Agréments : plusieurs documents par agrément (certificat et recyclages), date d’expiration et dossier complet en un PDF.')]},
       {key: 'CONGES', intro: 'Centralisez les demandes d’absence et leurs justificatifs.',
         items: ['Demandes de congé et d’absence, pour une journée entière ou partielle, avec leur motif.',
           'Suivi des demandes, des statuts, des soldes et des justificatifs.',
@@ -158,6 +179,8 @@ export const familles = [
       {key: 'MESSAGERIE', intro: 'Échangez entre le bureau et le terrain, dans Keydy.',
         items: ['Conversations individuelles ou de groupe.',
           'Pièces jointes et confirmations de lecture disponibles.',
+          'Images reçues affichées en vignette dans la fenêtre de discussion.',
+          ...si('K2b', 'Photos envoyées et reçues dans KeydyApp.'),
           'Notifications qui ouvrent le dossier concerné.'],
         note: 'La boîte mail partagée est un module distinct.',
         example: 'Envoyez un schéma à l’équipe, puis ouvrez un devis signé depuis l’alerte de signature.',
@@ -206,7 +229,8 @@ export const familles = [
   },
   {
     id: 'calculs', file: 'modules-calculs.html', title: 'Calculs techniques',
-    lead: 'Des outils pour préparer et dimensionner vos installations. Le professionnel vérifie toujours les hypothèses et les résultats.',
+    lead: 'Des outils pour préparer et dimensionner vos installations. Le professionnel vérifie toujours les hypothèses et les résultats.'
+      + siTexte('K2a', ' Les calculs enregistrés se retrouvent dans une même table et se rouvrent : chaque modification crée une nouvelle version, l’ancienne et son PDF restent.'),
     showSources: true,
     modules: [
       {key: 'CALCUL_CHAUFFAGE_SANITAIRE', intro: 'Les calculs de chauffage et d’eau chaude sanitaire.',
@@ -216,10 +240,14 @@ export const familles = [
           'Réseau : tuyauterie, vase d’expansion et plancher chauffant.',
           'Consommation mensuelle.'],
         note: 'Un calcul isolé ne constitue pas l’étude complète du bâtiment.'},
-      {key: 'CALCUL_VMC', intro: 'Le calcul aéraulique de la ventilation mécanique contrôlée.',
-        items: ['Débits et caractéristiques des tronçons étudiés.',
-          'Contrôle des résultats et des données du ventilateur.'],
-        note: 'Les accessoires, les hypothèses et les limites du calcul restent à identifier.'},
+      {key: 'CALCUL_VMC', intro: 'Les débits et les diamètres de gaine de la ventilation mécanique contrôlée, local par local.',
+        items: ['Locaux saisis un à un : nom, type proposé d’après le nom et toujours modifiable, surface obligatoire.',
+          'Débit retenu et diamètre indicatif sur chaque ligne, recalculés à chaque ajout, modification ou suppression.',
+          'Pulsion puis extraction, avec un sous-total chacune, et les totaux pour le collecteur.',
+          'Rapport PDF avec la méthode et ses limites, à lier au client, au site ou au chantier.',
+          ...si('K2a', 'Débits gardés sur le site du client et rattachement à un chantier créé plus tard.'),
+          ...si('K2b', 'Fiche d’équilibrage dans KeydyApp : débits de conception repris, débits mesurés et écart, rapport signé.')],
+        note: 'Estimation résidentielle selon la méthode de la NBN D 50-001 : ni mesure sur site ni attestation. Les pertes de charge et le réseau complet restent à dimensionner.'},
       {key: 'CALCUL_GAZ', intro: 'Les schémas et calculs des installations gaz.',
         items: ['Schéma isométrique de l’installation gaz.',
           'Ventilation du local des appareils à gaz.'],
@@ -244,6 +272,10 @@ export const preparation = {
   SCAN: 'Application de scan des QR codes et codes-barres pour les articles, les réceptions, les livraisons et les inventaires. Elle dépendra du module Stock & articles.',
   FLOTTE_GPS: 'Suivi GPS des véhicules. Il dépendra du module Parc véhicules et d’un matériel compatible.',
   ASSISTANT: 'Fonctions d’assistance par intelligence artificielle. Le périmètre et les consommations seront précisés avant la mise en vente.',
+  // KA, à utiliser SEULEMENT quand le catalogue propose le module (texte à relire par Dylan) :
+  // 'Un assistant ouvert depuis l’en-tête de chaque écran et depuis KeydyApp : aide au dépannage, aide à
+  //  l’utilisation de Keydy, questions sur les normes. Il ne cherche que ce que la personne peut déjà voir,
+  //  et ne remplit rien sans confirmation.'
   CAD: 'Outils de dessin et de préparation technique.',
   CERTIBEAU: 'Préparation des données des dossiers CertIBEau.'
 };
