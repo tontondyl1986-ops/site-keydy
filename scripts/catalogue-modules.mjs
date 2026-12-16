@@ -15,11 +15,11 @@
 // interface, reprise des lignes d'un autre devis, calcul VMC, recherche globale,
 // vignettes d'images dans la fenêtre de discussion). Les textes des lots suivants
 // sont déjà écrits ici mais NE S'AFFICHENT PAS tant que leur lot n'est pas dans
-// LOTS_EN_PRODUCTION : K2a (web), K2b (KeydyApp 2.3.113), KA (Keydy Assistant).
+// LOTS_EN_PRODUCTION : K1, K2a (déployée le 16/12/2026) ; à venir : K2b (KeydyApp 2.3.113), KA (Keydy Assistant).
 // Pour publier un lot : l'ajouter APRÈS son déploiement, puis
 // `npm run catalogue:pages` et relire les pages générées.
 // Aucune promesse publique d'une fonction non livrée.
-const LOTS_EN_PRODUCTION = new Set(['K1']);
+const LOTS_EN_PRODUCTION = new Set(['K1', 'K2a']);
 /** Puce(s) affichée(s) seulement quand le lot est en production. */
 const si = (lot, ...textes) => (LOTS_EN_PRODUCTION.has(lot) ? textes : []);
 /** Phrase ajoutée à un texte seulement quand le lot est en production. */
