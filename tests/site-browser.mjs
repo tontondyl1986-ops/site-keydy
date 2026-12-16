@@ -9,7 +9,8 @@ const output = process.env.KEYDY_SITE_SCREENSHOTS || 'site-smoke-output';
 const channel = process.env.KEYDY_BROWSER_CHANNEL;
 const browser = await chromium.launch({ headless: true, ...(channel ? { channel } : {}) });
 // Les liens mailto ouvriraient la vraie messagerie du poste (Outlook) : la recette ne doit jamais le faire.
-const sansCourrier=()=>{document.documentElement.dataset.recetteSansCourrier='1';};
+// Le script d'initialisation peut tourner avant que <html> existe (Chrome récent) : on pose la marque dès que possible.
+const sansCourrier=()=>{const poser=()=>{if(document.documentElement)document.documentElement.dataset.recetteSansCourrier='1';};poser();if(!document.documentElement)document.addEventListener('DOMContentLoaded',poser,{once:true});};
 const newContext=browser.newContext.bind(browser);
 browser.newContext=async(...args)=>{const c=await newContext(...args);await c.addInitScript(sansCourrier);return c;};
 const root = new URL('../', import.meta.url);
