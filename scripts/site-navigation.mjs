@@ -61,7 +61,8 @@ export function renderSiteFooter(page = 'index.html') {
       ['abonnement.html', 'S’abonner à Keydy Suite'],
       ['logiciel-chauffagiste.html', 'Logiciel chauffagiste'],
       ['facturation-electronique-peppol.html', 'Facturation Peppol'],
-      ['sources-donnees.html', 'Sources des données']
+      ['sources-donnees.html', 'Sources des données'],
+      ['points-depannage.html', 'Points dépannage et Boutique']
     ]],
     ['Keydy', [
       ['a-propos.html', 'À propos'],

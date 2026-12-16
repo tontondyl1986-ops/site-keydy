@@ -115,7 +115,11 @@ export function faq(c) {
         {q: 'KeydyApp fonctionne-t-elle sans réseau ?',
           a: '<p>Oui, pour les opérations prises en charge hors ligne avec Interventions terrain avancées : elles sont enregistrées sur l’appareil, puis synchronisées au retour du réseau. C’est prévu pour les caves et les chaufferies sans signal.</p>'},
         {q: 'Quel matériel faut-il prévoir ?',
-          a: '<p>Le matériel n’est pas compris dans l’abonnement. Prévoyez un appareil Android par technicien qui utilise KeydyApp. Pour transmettre les mesures de combustion en Bluetooth, KeydyApp prend en charge l’analyseur Testo 300. La carte de l’outillage nécessite des balises Bluetooth compatibles. La liste complète figure dans « <a href="grille-tarifs.html#non-compris">Ce qui n’est pas compris</a> ».</p>'}
+          a: '<p>Le matériel n’est pas compris dans l’abonnement. Prévoyez un appareil Android par technicien qui utilise KeydyApp. Pour transmettre les mesures de combustion en Bluetooth, KeydyApp prend en charge l’analyseur Testo 300. La carte de l’outillage nécessite des balises Bluetooth compatibles. La liste complète figure dans « <a href="grille-tarifs.html#non-compris">Ce qui n’est pas compris</a> ».</p>'},
+        // M13/M40, décision de Dylan du 16/12 : publié « en cours de lancement », sans valeur, barème,
+        // date ni récompense précise (avis du comptable attendu).
+        {q: 'Que sont les points dépannage et la Boutique Keydy ?',
+          a: '<p>C’est en cours de lancement. Après chaque dépannage, le technicien confirme ou corrige la cause de la panne : ses prochains dépannages vont plus vite, et il aide les autres installateurs, car Keydy construit un réseau de diagnostic qui apprend des pannes réelles, de façon anonyme. Ses explications lui rapportent des points personnels et non transférables ; une explication bidon ne rapporte rien. Les points s’échangeront dans la Boutique Keydy, qui arrive bientôt. Détails sur la page <a href="points-depannage.html">Points dépannage et Boutique Keydy</a>.</p>'}
       ]
     },
     {

@@ -41,6 +41,17 @@ try {
     }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), file);
   }
+  // Points dépannage et Boutique Keydy : publiée « en cours de lancement », atteinte depuis KeydyApp (Terrain) et le pied de page.
+  await page.goto(new URL('modules-terrain.html#mobile', base).href);
+  await page.locator('#mobile').getByRole('link', { name: /Points dépannage et Boutique Keydy/ }).click();
+  assert.equal(new URL(page.url()).pathname, '/points-depannage.html');
+  const lancement = page.locator('main [data-statut-lancement]');
+  assert.ok(await lancement.isVisible(), 'badge « En cours de lancement » visible');
+  assert.equal((await lancement.innerText()).trim(), 'En cours de lancement');
+  assert.equal(await page.getByRole('heading', { level: 1 }).innerText(), 'Points dépannage et Boutique Keydy');
+  assert.ok(await page.locator('#boutique').getByText('La boutique arrive bientôt').isVisible());
+  assert.equal(await page.locator('footer').getByRole('link', { name: 'Points dépannage et Boutique', exact: true }).getAttribute('href'), 'points-depannage.html');
+  await page.screenshot({ path: join(output, 'points-depannage-desktop.png'), fullPage: true });
   for (const file of ['index.html', 'produits.html', 'a-propos.html', 'contact.html']) {
     await page.goto(new URL(file, base).href);
     await page.screenshot({ path: join(output, file.replace('.html', '-desktop.png')), fullPage: true });
@@ -99,7 +110,7 @@ try {
   for (const width of [375, 820]) {
     const mobile = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce' });
     const page = await mobile.newPage();
-    for (const file of ['index.html','produits.html','a-propos.html','contact.html','keydy-suite.html','keydy-time.html','keydy-wallet.html']) {
+    for (const file of ['index.html','produits.html','a-propos.html','contact.html','keydy-suite.html','keydy-time.html','keydy-wallet.html','points-depannage.html']) {
       await page.goto(new URL(file, base).href);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), file + ' ' + width);
       if (file === 'index.html' && width === 375) {

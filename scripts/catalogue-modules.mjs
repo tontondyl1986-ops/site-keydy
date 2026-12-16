@@ -80,6 +80,7 @@ export const familles = [
           'Enregistrement local des opérations prises en charge, puis synchronisation au retour du réseau.',
           ...si('K2b', 'Agenda : description, installation, téléphone et commune visibles sur chaque rendez-vous, et compteur des rendez-vous du jour.', 'Matériel noté en quantités sur la tablette ; les prix restent gérés au bureau.')],
         note: 'KeydyApp s’installe sur Android à partir d’un fichier APK téléchargé depuis votre compte Keydy. Les attestations, le pointage, les congés et la messagerie suivent leurs propres modules.',
+        link: {href: 'points-depannage.html', label: 'Points dépannage et Boutique Keydy (en cours de lancement)'},
         example: 'Consultez le dossier avant de partir, ajoutez une photo et le rapport sur place, puis vérifiez leur envoi.',
         media: {image: 'assets/img/modules/keydyapp-parcours-illustre.png', alt: 'Parcours illustré de KeydyApp, de la consultation de l’agenda à la synchronisation du rapport', video: 'assets/video/keydyapp.mp4?v=3'}},
       {key: 'SAV', intro: 'Suivez les équipements à entretenir et préparez vos tournées.',
