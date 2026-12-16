@@ -56,7 +56,7 @@ export const utilisateurs = {
   items: [
     'Un compte par personne, valable au bureau (KeydyWeb) et sur Android (KeydyApp), sans double licence.',
     'Les fonctions accessibles dépendent du rôle de la personne et des modules souscrits.',
-    ...si('K2a', 'Menu réglable par chacun : fixe, repliable ou ouvert au survol.', 'Après chaque mise à jour, une fenêtre « Quoi de neuf » adaptée au rôle de chacun, et l’historique des nouveautés dans l’aide.')
+    ...si('K2a', 'Menu réglable par chacun : modules ouverts au clic ou au survol, délais d’ouverture et de fermeture, un seul module ouvert à la fois.', 'Après chaque mise à jour, une fenêtre « Quoi de neuf » adaptée au rôle de chacun, et l’historique des nouveautés dans l’aide.')
   ]
 };
 
