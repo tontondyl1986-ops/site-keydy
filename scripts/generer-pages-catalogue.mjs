@@ -144,7 +144,7 @@ ${video ? `  <dialog class="feature-dialog" aria-labelledby="feature-dialog-titl
 ${renderSiteFooter(file)}
 <script src="assets/js/main.js"></script>
   <script src="assets/js/site-navigation.js" defer></script>
-${video ? '<script src="assets/js/fonctionnalites.js?v=3" defer></script>\n' : ''}</body></html>
+${video ? '<script src="assets/js/fonctionnalites.js?v=4" defer></script>\n' : ''}</body></html>
 `;
 }
 

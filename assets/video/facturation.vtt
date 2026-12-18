@@ -1,0 +1,51 @@
+WEBVTT
+
+NOTE Narration Keydy (voix de synthèse ElevenLabs). Données fictives Thermo Démo SRL.
+
+00:00:00.300 --> 00:00:05.477
+La liste des factures suit chaque document
+: client, échéance, solde et statut.
+
+00:00:05.931 --> 00:00:09.970
+Une facture dont l'échéance est
+dépassée passe toute seule en retard.
+
+00:00:10.300 --> 00:00:14.027
+Sur la facture de Madame Demonceau, le
+client, le site et les lignes sont repris du
+
+00:00:14.027 --> 00:00:18.252
+devis, et la communication structurée
+est générée automatiquement.
+
+00:00:18.550 --> 00:00:21.777
+En bas, les totaux hors
+TVA et TVA comprise.
+
+00:00:21.952 --> 00:00:27.524
+L'acompte déjà payé est déduit : le net à
+payer est ce qu'il reste vraiment à verser.
+
+00:00:27.842 --> 00:00:32.195
+Quand le virement arrive, Enregistrer un
+paiement demande le montant, la date et le mode.
+
+00:00:32.428 --> 00:00:34.958
+Un paiement partiel
+laisse le solde ouvert.
+
+00:00:35.258 --> 00:00:37.393
+Les paiements reçus
+s'affichent sous la facture,
+
+00:00:37.522 --> 00:00:40.516
+et le solde dû reste visible
+jusqu'au dernier euro.
+
+00:00:40.842 --> 00:00:44.463
+Pour une entreprise cliente, la facture
+peut partir par le réseau Peppol.
+
+00:00:44.824 --> 00:00:47.401
+Son statut d'envoi se suit
+dans la liste des factures.

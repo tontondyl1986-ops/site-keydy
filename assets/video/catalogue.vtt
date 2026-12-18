@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE Narration Keydy (voix de synthèse ElevenLabs). Données fictives Thermo Démo SRL.
+
+00:00:00.300 --> 00:00:03.515
+Le catalogue rassemble les articles
+par famille et sous-famille,
+
+00:00:03.609 --> 00:00:07.370
+avec leur fournisseur, leur prix
+brut et la quantité en stock.
+
+00:00:07.675 --> 00:00:12.016
+Le stock se suit article par article, et
+un filtre n'affiche que les alertes :
+
+00:00:12.191 --> 00:00:15.070
+les articles passés sous leur minimum.
+
+00:00:15.383 --> 00:00:19.805
+Chaque fournisseur a sa fiche, et chaque
+article indique chez qui il se commande.
+
+00:00:20.217 --> 00:00:23.560
+Dans un devis, les articles du
+catalogue se reprennent directement :
+
+00:00:23.735 --> 00:00:27.426
+la désignation, l'unité et
+le prix sont déjà remplis.

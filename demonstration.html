@@ -33,19 +33,23 @@
   <div class="container">
     <div class="video-wrap">
       <video controls playsinline preload="metadata" poster="assets/img/video-poster.jpg">
-        <source src="assets/video/Keydy_Demonstration_90s.mp4?v=3" type="video/mp4">
+        <source src="assets/video/Keydy_Demonstration_90s.mp4?v=4" type="video/mp4">
         <track kind="chapters" src="assets/video/keydy-suite-chapitres.vtt" srclang="fr" label="Modules Keydy">
-        <a href="assets/video/Keydy_Demonstration_90s.mp4?v=3">Télécharger la vidéo</a>
+        <track kind="captions" src="assets/video/Keydy_Demonstration_90s.vtt?v=4" srclang="fr" label="Français">
+        <a href="assets/video/Keydy_Demonstration_90s.mp4?v=4">Télécharger la vidéo</a>
       </video>
     </div>
-    <!-- Décision de Dylan du 15/12/2026 : vidéo COURTE ici + bouton vers la présentation complète (vidéo 01 du studio).
-         À décommenter quand la vidéo 01 refaite avec la nouvelle interface (après K2a et K2b) sera déposée sous
-         assets/video/keydy-presentation-complete.mp4 (version web de renders/keydy-presentation*.mp4, moins de 50 Mo :
-         GitHub Pages refuse les fichiers de plus de 100 Mo) avec ses chapitres (keydy-video-studio/chapters/).
-    <p class="demo-full" style="margin-top:18px;text-align:center">
-      <a class="btn btn-secondary" href="assets/video/keydy-presentation-complete.mp4">Voir la présentation complète (7 min)</a>
-    </p>
-    -->
+    <p class="note-video" style="margin-top:10px;text-align:center;font-size:.9rem;color:#5b6b80">Voix de synthèse. Données fictives. Sous-titres disponibles dans le lecteur.</p>
+    <!-- Décision de Dylan du 15/12/2026 : vidéo COURTE ici + bouton vers la présentation complète (vidéo 01 du studio, publiée le 19/12/2026). -->
+    <div class="video-wrap demo-full" id="presentation-complete" style="margin-top:28px">
+      <h2 style="margin:0 0 12px">La présentation complète (7 min)</h2>
+      <video controls playsinline preload="none" poster="assets/img/video-poster.jpg">
+        <source src="assets/video/keydy-presentation-complete.mp4?v=4" type="video/mp4">
+        <track kind="chapters" src="assets/video/keydy-presentation-complete-chapitres.vtt?v=4" srclang="fr" label="Chapitres">
+        <track kind="captions" src="assets/video/keydy-presentation-complete.vtt?v=4" srclang="fr" label="Français">
+        <a href="assets/video/keydy-presentation-complete.mp4?v=4">Télécharger la présentation complète</a>
+      </video>
+    </div>
     <div class="note" style="margin-top:22px">
       <p>Suivez les actions dans KeydyWeb avec des dossiers fictifs, puis le parcours illustré sur KeydyApp.</p>
       <a href="fonctionnalites.html">Explorer les captures et vidéos par module</a>

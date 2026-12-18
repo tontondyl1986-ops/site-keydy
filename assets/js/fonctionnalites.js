@@ -20,6 +20,16 @@ if (featureDialog && typeof featureDialog.showModal === "function") {
         const preview = module.querySelector(".feature-capture img");
         video.poster = preview.currentSrc || preview.src;
         video.src = link.href;
+        // Sous-titres au choix du visiteur (pas affichés d'office) : même nom que la vidéo, en .vtt.
+        let piste = video.querySelector("track[kind=captions]");
+        if (!piste) {
+          piste = document.createElement("track");
+          piste.kind = "captions";
+          piste.srclang = "fr";
+          piste.label = "Français";
+          video.appendChild(piste);
+        }
+        piste.src = link.href.replace(/\.mp4(\?|$)/, ".vtt$1");
       } else {
         image.alt = link.querySelector("img").alt;
         image.src = link.href;
