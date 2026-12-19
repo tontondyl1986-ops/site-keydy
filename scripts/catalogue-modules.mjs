@@ -11,15 +11,17 @@
 // Règles de rédaction : aucun nom de vrai client, aucune promesse d'essai,
 // « devis PDF » et jamais le nom d'un logiciel tiers de devis.
 //
-// Lots de livraison (15/12/2026). K1 = production de KeydyWeb du 15/12 (nouvelle
-// interface, reprise des lignes d'un autre devis, calcul VMC, recherche globale,
-// vignettes d'images dans la fenêtre de discussion). Les textes des lots suivants
-// sont déjà écrits ici mais NE S'AFFICHENT PAS tant que leur lot n'est pas dans
-// LOTS_EN_PRODUCTION : K1, K2a (déployée le 16/12/2026) ; à venir : K2b (KeydyApp 2.3.113), KA (Keydy Assistant).
+// Lots de livraison. Un texte marqué si('Kx', …) ne s'affiche que lorsque son lot est
+// dans LOTS_EN_PRODUCTION. Production au 19/12/2026 : K8 (KeydyWeb 902ade68d), qui contient
+// K1, K2a, K2b (KeydyApp 2.3.113 et suivantes), K3, K4, K5, K6 (message modifié, envois
+// refusés, calcul en cours, PVGIS), K7 (envois refusés avec relance, sauvegarde ZIP et
+// 3 NAS, TVA T1-T2) et K8 (TVA T3 « À payer », affichage). K4 ne concerne que la boîte
+// de Keydy elle-même : rien à annoncer aux clients.
+// PAS en production : la TVA « à récupérer » (T4) et Keydy Assistant (KA) : ne rien en dire.
 // Pour publier un lot : l'ajouter APRÈS son déploiement, puis
 // `npm run catalogue:pages` et relire les pages générées.
 // Aucune promesse publique d'une fonction non livrée.
-const LOTS_EN_PRODUCTION = new Set(['K1', 'K2a']);
+const LOTS_EN_PRODUCTION = new Set(['K1', 'K2a', 'K2b', 'K3', 'K4', 'K5', 'K6', 'K7', 'K8']);
 /** Puce(s) affichée(s) seulement quand le lot est en production. */
 const si = (lot, ...textes) => (LOTS_EN_PRODUCTION.has(lot) ? textes : []);
 /** Phrase ajoutée à un texte seulement quand le lot est en production. */
@@ -42,7 +44,8 @@ export const socle = {
       example: 'Enregistrez un syndic avec son adresse de facturation, puis rattachez-lui chacun des immeubles à entretenir.'},
     {id: 'installations', title: 'Installations et équipements', image: 'assets/img/modules/installations.webp', alt: 'Fiche d’une chaudière avec ses notices et sa fiche technique', video: 'assets/video/installations.mp4?v=4',
       intro: 'Consultez la fiche technique de l’appareil sur lequel vous allez intervenir.',
-      items: ['Chaque équipement rattaché à son site et à son emplacement.', 'Marque, modèle, numéro de série et caractéristiques utiles.', 'Historique d’entretien et prochaine échéance renseignée.'],
+      items: ['Chaque équipement rattaché à son site et à son emplacement.', 'Marque, modèle, numéro de série et caractéristiques utiles.', 'Historique d’entretien et prochaine échéance renseignée.',
+        ...si('K8', 'Historique lisible : l’état de chaque intervention en français et le type du rendez-vous ; une date manquante (installation de la chaudière, dernier dépannage) est proposée d’après l’historique, jamais écrite à votre place.')],
       example: 'Retrouvez la référence et le numéro de série de la chaudière du deuxième bâtiment avant de préparer la visite.'},
     {id: 'devis', title: 'Devis', image: 'assets/img/modules/devis.webp', alt: 'Liste des devis avec le client, le sujet, le responsable et les montants', video: 'assets/video/devis.mp4?v=4',
       intro: 'Préparez une offre à partir du dossier client et suivez sa décision.',
@@ -56,9 +59,28 @@ export const utilisateurs = {
   items: [
     'Un compte par personne, valable au bureau (KeydyWeb) et sur Android (KeydyApp), sans double licence.',
     'Les fonctions accessibles dépendent du rôle de la personne et des modules souscrits.',
-    ...si('K2a', 'Menu réglable par chacun : modules ouverts au clic ou au survol, délais d’ouverture et de fermeture, un seul module ouvert à la fois.', 'Après chaque mise à jour, une fenêtre « Quoi de neuf » adaptée au rôle de chacun, et l’historique des nouveautés dans l’aide.')
+    ...si('K2a', 'Menu réglable par chacun : modules ouverts au clic ou au survol, délais d’ouverture et de fermeture, un seul module ouvert à la fois.', 'Après chaque mise à jour, une fenêtre « Quoi de neuf » adaptée au rôle de chacun, et l’historique des nouveautés dans l’aide.'),
+    ...si('K3', 'Menu de gauche réductible : toujours ouvert, automatique (il s’ouvre au passage de la souris) ou à la demande ; réduit, il garde les logos et les pastilles.', 'Photo de profil recadrée et zoomée avant l’enregistrement, réglée par l’administrateur dans la fiche de la personne.')
   ]
 };
+
+/**
+ * Page Fonctionnalités seulement : ce que chaque abonnement comprend en plus des fiches
+ * du socle (tableau de bord, sauvegarde). Jamais de prix ici.
+ */
+export const socleFonctionnalites = [
+  {id: 'tableau-de-bord', title: 'Tableau de bord', image: 'assets/img/modules/tableau-de-bord.webp', alt: 'Tableau de bord de Keydy avec les indicateurs et les dossiers à suivre', video: 'assets/video/dashboard.mp4?v=4',
+    intro: 'Repérez les dossiers qui demandent une action dès l’ouverture de Keydy.',
+    items: ['Interventions à programmer et rendez-vous à venir.', 'Devis à suivre, factures impayées et alertes de stock, selon vos modules.', 'Ouverture du dossier concerné à partir de l’indicateur correspondant.'],
+    example: 'Le matin, ouvrez une intervention en attente et passez à sa planification.'},
+  ...(LOTS_EN_PRODUCTION.has('K7') ? [{id: 'sauvegarde', title: 'Sauvegarde de vos données',
+    intro: 'Gardez chez vous une copie complète et lisible de vos données.',
+    items: ['« Télécharger (ZIP) » : toutes les données de votre entreprise en un fichier, rangées par client (fiche, devis, factures, adresses, chantiers, installations, attestations, rapports et photos), puis personnel, véhicules, stock et comptabilité.',
+      'Tableaux Excel prêts à ouvrir : clients, adresses, installations, devis, factures et notes de crédit.',
+      'Copie automatique chaque nuit vers un à trois NAS de votre entreprise, à l’heure choisie, avec « Tester ce NAS » et le résultat de la dernière nuit.',
+      'Un NAS en panne n’empêche pas les autres de recevoir la sauvegarde.'],
+    note: 'Réservé à l’administrateur de l’entreprise. Le NAS, son installation et sa connexion ne sont pas compris.'}] : [])
+];
 
 export const familles = [
   {
@@ -69,7 +91,9 @@ export const familles = [
         items: ['Calendrier des rendez-vous en vue jour, semaine ou mois, filtrable par technicien.',
           'Affectation d’un rendez-vous : technicien, client, site, créneau et type d’intervention.',
           'Contrôle des indisponibilités et des chevauchements avant d’enregistrer.',
-          'Accès mobile léger : agenda et ouverture de la navigation vers le site.'],
+          'Accès mobile léger : agenda et ouverture de la navigation vers le site.',
+          ...si('K7', 'Envois refusés des tablettes : tout ce qu’une tablette n’a pas pu envoyer (rapport, clôture, attestation…) est listé au bureau avec le motif en clair, le technicien et un lien direct vers le rendez-vous à corriger.',
+            '« Corrigé, relancer » : une fois la correction faite, la tablette renvoie d’elle-même ; « Marquer comme réglé » range le cas sans renvoi.')],
         note: 'Les rapports terrain complets relèvent du module Interventions terrain avancées.',
         example: 'Un client demande de reporter son entretien. Déplacez la visite au lendemain et choisissez un collègue disponible.',
         media: {image: 'assets/img/modules/planning.webp', alt: 'Calendrier mensuel des rendez-vous avec les couleurs des techniciens', video: 'assets/video/planning.mp4?v=4'}},
@@ -78,7 +102,9 @@ export const familles = [
           'Rapports : travaux réalisés, travaux à prévoir, articles, main-d’œuvre et photos.',
           'Signatures du client et du technicien, clôture et bon de travail.',
           'Enregistrement local des opérations prises en charge, puis synchronisation au retour du réseau.',
-          ...si('K2b', 'Agenda : description, installation, téléphone et commune visibles sur chaque rendez-vous, et compteur des rendez-vous du jour.', 'Matériel noté en quantités sur la tablette ; les prix restent gérés au bureau.')],
+          ...si('K2b', 'Agenda : description, installation, téléphone et commune visibles sur chaque rendez-vous, et compteur des rendez-vous du jour.', 'Matériel noté en quantités sur la tablette ; les prix restent gérés au bureau.'),
+          ...si('K5', 'Un envoi refusé dit pourquoi, en clair, avec « Envoyer au bureau » pour le signaler.'),
+          ...si('K7', 'Après la correction au bureau, l’envoi refusé repart tout seul (KeydyApp à jour).')],
         note: 'KeydyApp s’installe sur Android à partir d’un fichier APK téléchargé depuis votre compte Keydy. Les attestations, le pointage, les congés et la messagerie suivent leurs propres modules.',
         link: {href: 'points-depannage.html', label: 'Points dépannage et Boutique Keydy (en cours de lancement)'},
         example: 'Consultez le dossier avant de partir, ajoutez une photo et le rapport sur place, puis vérifiez leur envoi.',
@@ -87,7 +113,8 @@ export const familles = [
         items: ['Suivi des sites, des installations et des échéances d’entretien.',
           'Repérage des entretiens en retard ou à venir, filtres par code postal et par combustible.',
           'Préparation des tournées et planification des visites.',
-          'Inclus : attestations d’entretien et de mise en service pour les équipements pris en charge.'],
+          'Inclus : attestations d’entretien et de mise en service pour les équipements pris en charge.',
+          ...si('K3', 'Attestation d’entretien d’une pompe à chaleur ou d’une climatisation : filtres, unité extérieure, étanchéité du circuit frigorifique, pressions haute et basse, condensats et raccordements électriques, puis circuit d’eau.')],
         note: 'Les attestations restent à contrôler et à signer par le professionnel habilité. Le journal F-Gas est un module distinct.',
         example: 'Regroupez les entretiens dus sous 30 jours dans un même code postal avant de fixer les rendez-vous.',
         media: {image: 'assets/img/modules/tournees.webp', alt: 'Liste fictive des entretiens à programmer et de leurs échéances', video: 'assets/video/tournees.mp4?v=4'}},
@@ -137,8 +164,14 @@ export const familles = [
           'Rapprochement des paiements avec les factures.',
           'Exports comptables, dont WinBooks, BOB et Winauditor.',
           'Accès nominatif de votre comptable, avec les droits que vous lui donnez : il consulte les pièces et leurs justificatifs, la TVA de la période, vous laisse ses remarques et télécharge l’archive des périodes verrouillées.',
-          ...si('K2a', 'Aperçu en lecture seule du portail tel que votre comptable le voit.')],
-        note: 'La vérification comptable reste à la charge du professionnel.'},
+          ...si('K2a', 'Aperçu en lecture seule du portail tel que votre comptable le voit.'),
+          ...si('K7', '« TVA et paiements fiscaux », pour chaque société : numéro d’entreprise, numéro de TVA, IBAN, BIC et communication structurée contrôlés dans leur forme, avec l’historique des modifications.',
+            'Suivi de la déclaration TVA : brouillon, à revoir, validée, déposée puis clôturée ; la preuve du dépôt (référence et date) se note à la main, et votre comptable suit la même déclaration depuis son accès.',
+            'Échéance de paiement calculée en tenant compte des week-ends et des jours fériés belges.'),
+          ...si('K8', 'Bloc « À payer » : montant de la déclaration validée, provisions et montants déjà payés, solde, échéance et coordonnées de paiement, avec des boutons pour copier l’IBAN, la communication et le montant, et un QR code de virement créé par Keydy.',
+            '« Déclarer payé » avec la preuve du paiement, et droits TVA donnés personne par personne dans la fiche Employé.')],
+        note: 'La vérification comptable reste à la charge du professionnel.'
+          + siTexte('K7', ' Keydy ne dépose aucune déclaration et ne paie rien à votre place.')},
       {key: 'REPORTS', intro: 'Consultez les indicateurs de gestion tirés de vos données.',
         items: ['Chiffre d’affaires mensuel, principaux clients et débiteurs.',
           'Rapports d’interventions et d’heures des techniciens.',
@@ -162,7 +195,8 @@ export const familles = [
           'Horaire de travail par jour, avec les pauses et les jours de repos.',
           'Droits d’accès et modules accessibles pour chaque collaborateur.',
           'Validation des congés de l’équipe lorsque Congés & absences est aussi souscrit.',
-          ...si('K2a', 'Agréments : plusieurs documents par agrément (certificat et recyclages), date d’expiration et dossier complet en un PDF.')]},
+          ...si('K2a', 'Agréments : plusieurs documents par agrément (certificat et recyclages), date d’expiration et dossier complet en un PDF.'),
+          ...si('K3', 'Document d’agrément modifié ou retiré sans rien effacer : l’ancienne version reste dans l’historique de l’employé.')]},
       {key: 'CONGES', intro: 'Centralisez les demandes d’absence et leurs justificatifs.',
         items: ['Demandes de congé et d’absence, pour une journée entière ou partielle, avec leur motif.',
           'Suivi des demandes, des statuts, des soldes et des justificatifs.',
@@ -182,14 +216,20 @@ export const familles = [
           'Pièces jointes et confirmations de lecture disponibles.',
           'Images reçues affichées en vignette dans la fenêtre de discussion.',
           ...si('K2b', 'Photos envoyées et reçues dans KeydyApp.'),
+          ...si('K6', 'Dans KeydyWeb, un message envoyé se corrige tant que le destinataire ne l’a pas lu ; il porte alors la mention « modifié ».'),
           'Notifications qui ouvrent le dossier concerné.'],
         note: 'La boîte mail partagée est un module distinct.',
         example: 'Envoyez un schéma à l’équipe, puis ouvrez un devis signé depuis l’alerte de signature.',
         media: {image: 'assets/img/modules/messagerie.webp', alt: 'Conversation de démonstration dans la messagerie Keydy', video: 'assets/video/messagerie.mp4?v=4'}},
       {key: 'BOITE_MAIL', intro: 'Consultez et traitez vos e-mails professionnels dans Keydy.',
-        items: ['Connexion des comptes de messagerie configurés.',
+        items: ['Connexion de la boîte de messagerie de votre entreprise.',
           'Lecture, rédaction et envoi d’e-mails avec leurs pièces jointes.',
-          'Contrôle de l’expéditeur, des destinataires et de l’état d’envoi.'],
+          'Contrôle de l’expéditeur, des destinataires et de l’état d’envoi.',
+          'Dossiers à votre façon : un e-mail glissé sur un dossier y est classé, et des règles de classement trient l’arrivée.',
+          'Recherche dans toute la boîte (expéditeur, destinataire, objet) et lecture des échanges en conversation.',
+          'E-mail suivi, ou assigné à un collègue avec une note.',
+          'Modèles de message, signature, brouillons et « Annuler l’envoi » juste après avoir envoyé.',
+          'Réponse automatique d’absence.'],
         note: 'L’adresse e-mail et l’abonnement de messagerie chez votre fournisseur ne sont pas compris.'}
     ],
     preparation: []
@@ -231,7 +271,9 @@ export const familles = [
   {
     id: 'calculs', file: 'modules-calculs.html', title: 'Calculs techniques',
     lead: 'Des outils pour préparer et dimensionner vos installations. Le professionnel vérifie toujours les hypothèses et les résultats.'
-      + siTexte('K2a', ' Les calculs enregistrés se retrouvent dans une même table et se rouvrent : chaque modification crée une nouvelle version, l’ancienne et son PDF restent.'),
+      + siTexte('K2a', ' Les calculs enregistrés se retrouvent dans une même table et se rouvrent : chaque modification crée une nouvelle version, l’ancienne et son PDF restent.')
+      + siTexte('K3', ' Le menu « Calculs techniques » regroupe tous les calculs, ventilation comprise : le résultat se calcule pendant la saisie et dit ce qu’il manque, et une valeur proposée reste toujours modifiable.')
+      + siTexte('K6', ' Un calcul en cours s’enregistre tout seul pendant la saisie : il reste dans la liste avec la mention « En cours », à relier plus tard à un client, un site ou un chantier.'),
     showSources: true,
     modules: [
       {key: 'CALCUL_CHAUFFAGE_SANITAIRE', intro: 'Les calculs de chauffage et d’eau chaude sanitaire.',
@@ -239,7 +281,12 @@ export const familles = [
           'Production : puissance de la chaudière, courbe de chauffe et temps de chauffe.',
           'Eau chaude sanitaire et mitigeur.',
           'Réseau : tuyauterie, vase d’expansion et plancher chauffant.',
-          'Consommation mensuelle.'],
+          'Consommation mensuelle.',
+          ...si('K3', 'Déperditions sans dessin, pièce par pièce, selon la NBN EN 12831 : températures de base proposées d’après le code postal, parois et coefficients U saisis.',
+            'Coefficient U d’une paroi calculé couche par couche (ISO 6946).',
+            'Radiateurs : puissance convertie d’un régime de température à l’autre (EN 442), et radiateur existant à partir d’une valeur de référence et de sa source.',
+            'Pertes de charge du circuit le plus défavorisé, avec des coefficients de pertes singulières proposés et toujours modifiables.',
+            'Conversion d’énergie (quantité, kWh et coût) et chauffage d’une piscine.')],
         note: 'Un calcul isolé ne constitue pas l’étude complète du bâtiment.'},
       {key: 'CALCUL_VMC', intro: 'Les débits et les diamètres de gaine de la ventilation mécanique contrôlée, local par local.',
         items: ['Locaux saisis un à un : nom, type proposé d’après le nom et toujours modifiable, surface obligatoire.',
@@ -255,7 +302,9 @@ export const familles = [
         note: 'Le schéma ou le calcul ne vaut pas attestation de conformité.'},
       {key: 'CALCUL_SOLAIRE_PV', intro: 'La comparaison de scénarios solaires et photovoltaïques.',
         items: ['Solaire thermique.',
-          'Photovoltaïque : puissance et amortissement.'],
+          'Photovoltaïque : puissance et amortissement.',
+          ...si('K3', 'Solaire thermique complet : besoins d’eau chaude, surface et nombre de capteurs d’après leur fiche (EN ISO 9806), ballon, échangeur, débit, diamètres et vase solaire.'),
+          ...si('K6', 'Ensoleillement du lieu cherché dans PVGIS, le service européen, pour l’orientation et l’inclinaison saisies, et capteur choisi dans vos marques et modèles : valeurs proposées, toujours modifiables.')],
         note: 'Les données du site, les prix et les hypothèses du scénario restent à vérifier.'},
       {key: 'CALCUL_ELECTRICITE', intro: 'Le calcul de la section d’un câble.',
         items: ['Section de câble selon la longueur et les caractéristiques électriques.'],

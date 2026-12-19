@@ -52,6 +52,8 @@ test('the page is linked from the footer, the KeydyApp module, the FAQ and the s
   assert.match(await read('sitemap.xml'), /<loc>https:\/\/www\.keydy\.be\/points-depannage\.html<\/loc>/);
 });
 
-test('K2a is announced as in production (deployed 16/12/2026), K2b and KA are not yet', async () => {
-  assert.match(await read('scripts/catalogue-modules.mjs'), /const LOTS_EN_PRODUCTION = new Set\(\['K1', 'K2a'\]\);/);
+test('the production lots (K1 to K8, 19/12/2026) are announced, KA (Keydy Assistant) is not', async () => {
+  const source = await read('scripts/catalogue-modules.mjs');
+  assert.match(source, /const LOTS_EN_PRODUCTION = new Set\(\['K1', 'K2a', 'K2b', 'K3', 'K4', 'K5', 'K6', 'K7', 'K8'\]\);/);
+  assert.doesNotMatch(source.match(/const LOTS_EN_PRODUCTION = [^;]*;/)[0], /'KA'|'T4'/);
 });

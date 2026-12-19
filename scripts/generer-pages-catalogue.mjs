@@ -15,7 +15,7 @@
 
 import { writeFile } from 'node:fs/promises';
 import { renderSiteHeader, renderSiteFooter } from './site-navigation.mjs';
-import { socle, utilisateurs, familles, preparation, nonCompris } from './catalogue-modules.mjs';
+import { socle, socleFonctionnalites, utilisateurs, familles, preparation, nonCompris } from './catalogue-modules.mjs';
 import { faq } from './catalogue-faq.mjs';
 import { profils } from './catalogue-profils.mjs';
 
@@ -144,7 +144,7 @@ ${video ? `  <dialog class="feature-dialog" aria-labelledby="feature-dialog-titl
 ${renderSiteFooter(file)}
 <script src="assets/js/main.js"></script>
   <script src="assets/js/site-navigation.js" defer></script>
-${video ? '<script src="assets/js/fonctionnalites.js?v=4" defer></script>\n' : ''}</body></html>
+${video ? '<script src="assets/js/fonctionnalites.js?v=5" defer></script>\n' : ''}</body></html>
 `;
 }
 
@@ -503,6 +503,144 @@ ${matrix}
     h1: 'Quel ensemble pour mon entreprise ?', breadcrumb: '<a href="keydy-suite.html">Keydy Suite</a> / Quel ensemble choisir ?',
     lead: 'Quatre profils d’entreprise, les modules qui leur servent et un exemple de prix mensuel et annuel calculé par le catalogue Keydy.', body
   }));
+}
+
+
+// ---------- Page « Fonctionnalités » : TOUS les modules, sans prix ----------
+// Demande de Dylan (19/12/2026) : chaque module avec son explication, rangé par famille comme
+// modules.html, avec sa capture ou sa vidéo quand il en a une. Les prix restent sur les pages
+// Modules et Grille des tarifs (catalogue live) : aucun montant sur cette page.
+{
+  // Ancres historiques de la page (liens déjà partagés) gardées pour les modules qui les avaient.
+  const ancresHistoriques = { PLANNING: 'planning', FACTURATION: 'factures', SAV: 'tournees', STOCK: 'catalogue', MOBILE: 'keydyapp', MESSAGERIE: 'messagerie' };
+  const ancre = key => ancresHistoriques[key] || anchor(key);
+  const lienInterne = key => `<a href="#${ancre(key)}">${esc(label(key))}</a>`;
+  const carte = ({ id, title, tag, intro, items, requires = '', note, link, example, media }) => `
+          <article class="feature-module${media ? '' : ' feature-text'}" id="${id}" aria-labelledby="titre-${id}">
+            <div class="feature-copy">
+              <p class="feature-tag">${tag}</p>
+              <h3 id="titre-${id}">${esc(title)}</h3>
+              <p>${esc(intro)}</p>
+              <ul>
+                ${items.map(i => `<li>${esc(i)}</li>`).join('\n                ')}
+              </ul>${requires}${note ? `
+              <p class="module-note">${esc(note)}</p>` : ''}${link ? `
+              <p class="module-note"><a href="${esc(link.href)}">${esc(link.label)} →</a></p>` : ''}${example ? `
+              <p class="feature-example"><strong>Exemple</strong> ${esc(example)}</p>` : ''}
+            </div>${media ? visual(media).replace(/\n {8}/g, '\n            ') : ''}
+          </article>`;
+
+  const sections = [];
+  const index = [];
+  // 1. Le socle : compris dans chaque abonnement.
+  const socleArticles = [
+    ...socleFonctionnalites.slice(0, 1),
+    ...socle.media,
+    ...socleFonctionnalites.slice(1)
+  ].map(m => ({ id: m.id, title: m.title, tag: 'Compris dans le socle', intro: m.intro, items: m.items, note: m.note, example: m.example,
+    media: m.image ? { image: m.image, alt: m.alt, video: m.video } : null }));
+  socleArticles.push({ id: 'utilisateurs', title: utilisateurs.title, tag: 'Compris dans le socle',
+    intro: 'Chaque personne a son propre accès, au bureau comme sur le terrain.', items: utilisateurs.items, note: socle.note });
+  sections.push({ id: 'famille-socle', kicker: 'Compris dans chaque abonnement', title: socle.title, lead: socle.intro, articles: socleArticles });
+
+  // 2. Les familles de modules à la carte, dans l'ordre de modules.html.
+  for (const f of familles) {
+    const articles = f.modules.filter(m => available.has(m.key)).map(m => {
+      const entry = available.get(m.key);
+      const requires = entry.required?.length ? `
+              <p class="module-requires">Nécessite : ${entry.required.map(lienInterne).join(', ')}</p>` : '';
+      return { id: ancre(m.key), title: entry.label, tag: `Module à la carte · <a href="${f.file}#${anchor(m.key)}">voir son prix</a>`,
+        intro: m.intro, items: m.items, requires, note: m.note, link: m.link, example: m.example, media: m.media };
+    });
+    sections.push({ id: 'famille-' + f.id, kicker: 'Modules à la carte', title: f.title, lead: f.lead, articles, file: f.file });
+  }
+  for (const s of sections) index.push({ id: s.id, title: s.id === 'famille-socle' ? 'Le socle' : s.title, items: s.articles.map(a => ({ id: a.id, title: a.title })) });
+
+  // 3. Bientôt : modules en préparation, sans prix.
+  const bientot = familles.flatMap(f => [...f.modules.map(m => m.key).filter(k => !available.has(k)), ...f.preparation]);
+  for (const key of bientot) if (!preparation[key]) throw new Error('Module en préparation sans texte : ' + key);
+  index.push({ id: 'bientot', title: 'Bientôt dans Keydy', items: bientot.map(k => ({ id: anchor(k), title: label(k) })) });
+
+  const nombre = sections.reduce((n, s) => n + s.articles.length, 0);
+  const body = `
+  <section class="page-hero features-intro">
+    <div class="container">
+      <p class="breadcrumb"><a href="keydy-suite.html">Keydy Suite</a> / Fonctionnalités</p>
+      <h1>Toutes les fonctionnalités de Keydy</h1>
+      <p class="lead">Du premier appel à la facture, le bureau et les techniciens travaillent dans le même dossier. Voici le socle compris dans chaque abonnement, puis chaque module à la carte, famille par famille, avec ce qu’il permet de faire, des exemples, des captures et de courtes vidéos.</p>
+      <p class="features-intro-actions"><a class="btn btn-secondary btn-sm" href="modules.html">Les modules et leurs prix</a> <a class="btn btn-secondary btn-sm" href="comparatif.html">Quel ensemble choisir ?</a></p>
+    </div>
+  </section>
+
+  <div class="container features-layout">
+    <nav class="features-index" aria-label="Accès direct aux fonctionnalités">
+      <strong>Accès direct</strong>
+      ${index.map(g => `<p class="features-index-family"><a href="#${g.id}">${esc(g.title)}</a></p>
+      <ul>
+        ${g.items.map(i => `<li><a href="#${i.id}">${esc(i.title)}</a></li>`).join('\n        ')}
+      </ul>`).join('\n      ')}
+    </nav>
+
+    <div class="features-families">
+${sections.map(s => `      <section class="features-family" id="${s.id}" aria-labelledby="titre-${s.id}">
+        <div class="features-family-head">
+          <span class="kicker">${esc(s.kicker)}</span>
+          <h2 id="titre-${s.id}">${esc(s.title)}</h2>
+          <p>${esc(s.lead)}</p>${s.file ? `
+          <p class="module-note"><a href="${s.file}">Les modules « ${esc(s.title)} » et leurs prix →</a></p>` : ''}
+        </div>
+        <div class="features-list">${s.articles.map(carte).join('\n')}
+        </div>
+      </section>`).join('\n\n')}
+
+      <section class="features-family" id="bientot" aria-labelledby="titre-bientot">
+        <div class="features-family-head">
+          <span class="kicker">En préparation</span>
+          <h2 id="titre-bientot">Bientôt dans Keydy</h2>
+          <p>Ces modules ne sont pas encore proposés à la souscription. Leur contenu et leur prix seront précisés à leur ouverture.</p>
+        </div>
+        <div class="grid-3 features-soon">
+          ${bientot.map(key => `<article class="card" id="${anchor(key)}"><span class="tag">En préparation</span><h3>${esc(label(key))}</h3><p>${esc(preparation[key])}</p></article>`).join('\n          ')}
+        </div>
+      </section>
+    </div>
+  </div>`;
+  const description = `Les ${nombre} fonctionnalités de Keydy Suite expliquées, famille par famille : clients, devis, planning, KeydyApp, factures, comptabilité, équipe, stock, véhicules et calculs techniques.`;
+  outputs.set('fonctionnalites.html', `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fonctionnalités de Keydy Suite, module par module | Keydy</title><link rel="icon" type="image/png" href="assets/img/keydy-icon.png"><link rel="stylesheet" href="assets/css/styles.css"><meta name="description" content="${esc(description)}"><link rel="canonical" href="https://www.keydy.be/fonctionnalites.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Keydy"><meta property="og:locale" content="fr_BE"><meta property="og:url" content="https://www.keydy.be/fonctionnalites.html"><meta property="og:title" content="Fonctionnalités — Keydy"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="https://www.keydy.be/assets/img/og-keydy.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Le tableau de bord de Keydy"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Fonctionnalités — Keydy"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="https://www.keydy.be/assets/img/og-keydy.jpg">
+  <link rel="stylesheet" href="assets/css/site-navigation.css">
+  <link rel="stylesheet" href="assets/css/modules.css">
+  <link rel="stylesheet" href="assets/css/fonctionnalites.css?v=5">
+</head><body>
+<!-- Page générée par scripts/generer-pages-catalogue.mjs : ne pas modifier à la main. -->
+${renderSiteHeader('fonctionnalites.html')}
+<main id="contenu" class="features-page">${body}
+
+  <section class="cta">
+    <div class="container">
+      <div class="cta-box">
+        <div><h2>Voir Keydy avec votre façon de travailler</h2><p>Choisissez le parcours que vous voulez voir, du planning au rapport ou du devis au règlement.</p></div>
+        <a class="btn btn-primary" href="contact.html?produit=suite">Demander une démonstration</a>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="feature-dialog" aria-labelledby="feature-dialog-title">
+    <div class="feature-dialog-header">
+      <h2 id="feature-dialog-title"></h2>
+      <form method="dialog"><button type="submit" class="btn btn-secondary btn-sm" autofocus>Fermer</button></form>
+    </div>
+    <img alt="" hidden>
+    <video controls playsinline preload="metadata" hidden></video>
+  </dialog>
+</main>
+${renderSiteFooter('fonctionnalites.html')}
+<script src="assets/js/main.js"></script>
+  <script src="assets/js/site-navigation.js" defer></script>
+<script src="assets/js/fonctionnalites.js?v=5" defer></script>
+</body></html>
+`);
+  // Garde-fou : aucune somme en euros sur cette page (les prix vivent sur les pages Modules).
+  if (/€|EUR\b|HTVA|TVAC/.test(outputs.get('fonctionnalites.html').replace(/<head>[\s\S]*?<\/head>/, ''))) throw new Error('Un prix est écrit sur la page Fonctionnalités');
 }
 
 for (const [file, html] of outputs) await writeFile(new URL(file, root), html, 'utf8');

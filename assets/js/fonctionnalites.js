@@ -12,7 +12,7 @@ if (featureDialog && typeof featureDialog.showModal === "function") {
       event.preventDefault();
       opener = link;
       const module = link.closest(".feature-module");
-      title.textContent = module.querySelector("h2").textContent;
+      title.textContent = module.querySelector("h3, h2").textContent;
       const showingVideo = link.dataset.featureMedia === "video";
       image.hidden = showingVideo;
       video.hidden = !showingVideo;
