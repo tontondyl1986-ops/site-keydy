@@ -80,7 +80,7 @@ export const socleFonctionnalites = [
       'Copie automatique chaque nuit vers un à trois NAS de votre entreprise, à l’heure choisie, avec « Tester ce NAS » et le résultat de la dernière nuit.',
       'Un NAS en panne n’empêche pas les autres de recevoir la sauvegarde.'],
     note: 'Réservé à l’administrateur de l’entreprise. Le NAS, son installation et sa connexion ne sont pas compris.',
-    image: 'assets/img/modules/sauvegarde.webp', alt: 'Écran de la sauvegarde : contenu du ZIP, heure de la sauvegarde automatique et NAS de l’entreprise'}] : [])
+    image: 'assets/img/modules/sauvegarde.webp', alt: 'Écran de la sauvegarde : le « NAS du bureau » est configuré et la sauvegarde de la nuit a réussi (données fictives)'}] : [])
 ];
 
 export const familles = [
@@ -216,7 +216,8 @@ export const familles = [
         items: ['Pointage de l’arrivée, des pauses et du départ.',
           'Comparaison jour par jour des heures prévues, travaillées et de l’écart.',
           'Feuilles de temps, rectifications motivées et tableau de bord RH.'],
-        note: 'Les résultats doivent être vérifiés avant leur utilisation pour la paie.'},
+        note: 'Les résultats doivent être vérifiés avant leur utilisation pour la paie.',
+        media: {image: 'assets/img/modules/pointage.webp', alt: 'Pointages du jour de deux techniciens fictifs, avec l’arrivée, le départ et la durée'}},
       {key: 'TACHES', intro: 'Répartissez et suivez les actions de l’équipe.',
         items: ['Création et affectation des tâches.',
           'Échéances, priorités et suivi de l’avancement.',
@@ -241,7 +242,8 @@ export const familles = [
           'E-mail suivi, ou assigné à un collègue avec une note.',
           'Modèles de message, signature, brouillons et « Annuler l’envoi » juste après avoir envoyé.',
           'Réponse automatique d’absence.'],
-        note: 'L’adresse e-mail et l’abonnement de messagerie chez votre fournisseur ne sont pas compris.'}
+        note: 'L’adresse e-mail et l’abonnement de messagerie chez votre fournisseur ne sont pas compris.',
+        media: {image: 'assets/img/modules/boite-mail.webp', alt: 'Boîte mail de démonstration : dossiers, trois e-mails fictifs et la lecture d’une demande de devis'}}
     ],
     preparation: []
   },
