@@ -173,7 +173,7 @@ export const familles = [
           ...si('K7', '« TVA et paiements fiscaux », pour chaque société : numéro d’entreprise, numéro de TVA, IBAN, BIC et communication structurée contrôlés dans leur forme, avec l’historique des modifications.',
             'Suivi de la déclaration TVA : brouillon, à revoir, validée, déposée puis clôturée ; la preuve du dépôt (référence et date) se note à la main, et votre comptable suit la même déclaration depuis son accès.',
             'Échéance de paiement calculée en tenant compte des week-ends et des jours fériés belges.'),
-          ...si('K8', 'Bloc « À payer » : montant de la déclaration validée, provisions et montants déjà payés, solde, échéance et coordonnées de paiement, avec des boutons pour copier l’IBAN, la communication et le montant, et un QR code de virement créé par Keydy.',
+          ...si('K8', 'Bloc « À payer » : montant de la déclaration validée, provisions et montants déjà payés, solde, échéance et coordonnées de paiement, avec des boutons pour copier l’IBAN, la communication et le montant. QR code de virement créé par Keydy — vérifiez le montant dans votre application bancaire avant de payer.',
             '« Déclarer payé » avec la preuve du paiement, et droits TVA donnés personne par personne dans la fiche Employé.')],
         note: 'La vérification comptable reste à la charge du professionnel.'
           + siTexte('K7', ' Keydy ne dépose aucune déclaration et ne paie rien à votre place.'),
