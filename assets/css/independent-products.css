@@ -467,3 +467,5 @@
 }
 .coach-pilot h3 { margin: 0 0 8px; color: var(--product-ink); }
 .coach-pilot p { margin: 0 0 16px; max-width: 70ch; }
+.coach-product .product-pricing-grid + .product-status { margin-top: 14px; }
+.coach-product .product-plan .product-status { margin-top: 12px; }
