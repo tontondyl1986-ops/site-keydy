@@ -458,3 +458,12 @@
   font-size: .8rem;
   font-weight: 700;
 }
+.coach-pilot {
+  margin-top: 28px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--product-border);
+  border-radius: 14px;
+  background: var(--product-tint);
+}
+.coach-pilot h3 { margin: 0 0 8px; color: var(--product-ink); }
+.coach-pilot p { margin: 0 0 16px; max-width: 70ch; }
