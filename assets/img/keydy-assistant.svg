@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" role="img" aria-label="Keydy Assistant">
+<defs>
+<linearGradient id="ka-ring" x1="200" y1="150" x2="1050" y2="950" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2b93ff"/><stop offset="1" stop-color="#9b7cff"/></linearGradient>
+<linearGradient id="ka-b" x1="500" y1="640" x2="1047" y2="992" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1668d8"/><stop offset="1" stop-color="#2b93ff"/></linearGradient>
+</defs>
+<path d="M300 60 H954 A240 240 0 0 1 1194 300 V800 A240 240 0 0 1 954 1040 H520 L250 1210 L300 1040 A240 240 0 0 1 60 800 V300 A240 240 0 0 1 300 60Z" fill="#08265f"/>
+<path d="M954.7 779.4 A400 400 0 1 1 1025.5 515.1" fill="none" stroke="url(#ka-ring)" stroke-width="50" stroke-linecap="round"/>
+<g transform="translate(199 162.5) scale(.62)">
+<polygon points="500,632 712,632 1047,992 835,992" fill="url(#ka-b)"/>
+<polygon points="500,706 562,900 500,900" fill="#0d4ea6"/>
+<polygon points="778,292 936,292 524,723 524,558" fill="#ffffff"/>
+<polygon points="336,358 494,258 494,992 336,892" fill="#ffffff"/>
+</g>
+<circle cx="1025.5" cy="584.9" r="36" fill="#2b93ff"/>
+<circle cx="1013.4" cy="653.5" r="36" fill="#9b7cff"/>
+<circle cx="989.5" cy="719" r="36" fill="#ffffff"/>
+</svg>
