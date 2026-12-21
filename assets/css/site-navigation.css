@@ -157,3 +157,59 @@
 /* Un bouton caché par l'attribut hidden reste caché : .btn (display:inline-flex) l'emportait sur [hidden] et
    « Essayer / S'abonner » s'affichait même catalogue fermé ou injoignable (relevé par la recette du 16/12/2026). */
 .btn[hidden], [data-sales-cta][hidden] { display: none !important; }
+
+/* « Connexion » : chaque produit Keydy a ses propres comptes, le menu demande lequel. */
+.site-login-menu { position: relative; }
+.site-login-menu summary {
+  list-style: none;
+  cursor: pointer;
+  gap: 6px;
+}
+.site-login-menu summary::-webkit-details-marker { display: none; }
+.site-login-menu summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.site-login-menu[open] summary::after { margin-top: 3px; transform: rotate(-135deg); }
+.site-login-links {
+  position: absolute;
+  inset: calc(100% + 8px) 0 auto auto;
+  z-index: 20;
+  min-width: 290px;
+  padding: 8px;
+  margin: 0;
+  list-style: none;
+  border: 1px solid var(--line, #dce5ee);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--shadow, 0 12px 30px #102c461a);
+}
+.site-login-menu:not([open]) .site-login-links { display: none; }
+.site-login-links a {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--navy, #0f2b4a);
+  text-decoration: none;
+}
+.site-login-links strong { font-weight: 700; }
+.site-login-links span { color: var(--muted, #5b6b80); font-size: .875rem; font-weight: 400; }
+.site-login-links a:hover,
+.site-login-links a:focus-visible { background: #f2f7ff; }
+
+@media (max-width: 760px) {
+  .site-header.site-navigation-enhanced .site-login-menu { align-self: stretch; }
+  .site-header.site-navigation-enhanced .site-login-menu summary { width: 100%; justify-content: center; }
+  .site-header.site-navigation-enhanced .site-login-links {
+    position: static;
+    min-width: 0;
+    margin: 6px 0 0;
+    box-shadow: none;
+  }
+}

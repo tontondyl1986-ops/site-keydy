@@ -29,13 +29,15 @@ const cloudOffers = [
   ['family', 'famille', 'annual', 'annuel', '89,90 €']
 ];
 const cloudCheckout = (offer, cycle) => `https://wallet.keydy.be/wallet/?offre=${offer}&cycle=${cycle}`;
+// Connexion par produit (menu de l'en-tête et pied de page) et espace KeydyCoach, hors de www.keydy.be.
+const loginLinks = new Set(['https://keydy.be/login', 'https://wallet.keydy.be/wallet/', 'https://coach.keydy.be/', 'https://coach.keydy.be/confidentialite.html']);
 const checkoutLinks = new Set([localCheckout, ...cloudOffers.map(([, offer,, cycle]) => cloudCheckout(offer, cycle))]);
 
 async function checkLocalLinks(page) {
   const hrefs = await page.locator('a[href]').evaluateAll(links => links.map(link => link.getAttribute('href')));
   const destinations = new Set();
   for (const href of hrefs) {
-    if (href === 'https://keydy.be/login' || checkoutLinks.has(href) || timeLinks.has(href)) continue;
+    if (loginLinks.has(href) || checkoutLinks.has(href) || timeLinks.has(href)) continue;
     if (href.startsWith('mailto:')) {
       assert.match(href, /^mailto:info@keydy\.be(?:\?subject=|$)/);
       continue;
@@ -182,6 +184,18 @@ try {
   const walletSummary = await home.locator('.products-wallet dl').innerText();
   assert.match(walletSummary, /Abonnements Personnel ou Famille/);
   assert.doesNotMatch(walletSummary, /Découverte/);
+  // KeydyCoach : présenté à part (autre public), avec sa propre connexion.
+  assert.equal(await home.locator('.products-coach a[href="keydy-coach.html"]').count(), 1);
+  await home.goto(new URL('/keydy-coach.html', base).href);
+  assert.equal(await home.locator('[data-site-header] [aria-current="page"]').textContent(), 'KeydyCoach');
+  assert.equal(await home.locator('video source').getAttribute('type'), 'video/mp4');
+  assert.ok((await home.request.get(new URL('/assets/video/keydy-coach-demo.mp4', base).href)).ok());
+  assert.equal(await home.locator('main a[href="https://coach.keydy.be/"]').count(), 2);
+  // Tant que la page n'est pas validée : bandeau « en préparation » et pas d'indexation.
+  if (await home.locator('[data-coach-draft]').count()) {
+    assert.equal(await home.locator('meta[name=robots]').getAttribute('content'), 'noindex');
+  }
+  await checkLocalLinks(home);
   await homeContext.close();
   checks.push('Accueil, liens vers les deux produits et sitemap');
   assert.deepEqual(errors, []);

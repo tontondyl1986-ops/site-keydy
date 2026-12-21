@@ -2,10 +2,29 @@ const products = [
   ['produits.html', 'Tous les produits'],
   ['keydy-suite.html', 'Keydy Suite'],
   ['keydy-time.html', 'Keydy Time'],
-  ['keydy-wallet.html', 'Keydy Wallet']
+  ['keydy-wallet.html', 'Keydy Wallet'],
+  ['keydy-coach.html', 'KeydyCoach']
 ];
 
 const login = 'https://keydy.be/login';
+
+// Chaque produit a ses propres comptes : « Connexion » demande d'abord lequel, au lieu d'envoyer
+// tout le monde vers Keydy Suite. Pas de formulaire de connexion commun sur www.keydy.be.
+// KeydyCoach : adresse provisoire coach.keydy.be, à remplacer par son domaine propre (keydycoach.be).
+export const loginDestinations = [
+  [login, 'Keydy Suite', 'Entreprise, chantiers, factures'],
+  ['https://wallet.keydy.be/wallet/', 'Keydy Wallet', 'Budget du ménage · achats Keydy Time'],
+  ['https://coach.keydy.be/', 'KeydyCoach', 'Clubs et entraîneurs de football']
+];
+
+function renderLoginMenu() {
+  return `<details class="site-login-menu" data-site-login>
+        <summary class="btn btn-secondary btn-sm">Connexion</summary>
+        <ul class="site-login-links" aria-label="Se connecter à">
+          ${loginDestinations.map(([target, name, detail]) => `<li><a href="${target}"><strong>${name}</strong><span>${detail}</span></a></li>`).join('\n          ')}
+        </ul>
+      </details>`;
+}
 
 function pagePaths(page) {
   const parts = page.replaceAll('\\', '/').split('/').filter(Boolean);
@@ -39,7 +58,7 @@ export function renderSiteHeader(page = 'index.html') {
       ${link('a-propos.html', 'À propos')}
       ${link('voir-keydy.html', 'Voir Keydy')}
       <a href="${href('abonnement.html')}" class="btn btn-primary btn-sm site-sales-cta${current === 'abonnement.html' ? ' active' : ''}" data-sales-cta hidden>Essayer / S’abonner</a>
-      ${link(login, 'Connexion', 'btn btn-secondary btn-sm')}
+      ${renderLoginMenu()}
     </nav>
   </div>
 </header>`;
@@ -67,7 +86,7 @@ export function renderSiteFooter(page = 'index.html') {
     ['Keydy', [
       ['a-propos.html', 'À propos'],
       ['contact.html', 'Contact'],
-      [login, 'Connexion'],
+      ...loginDestinations.map(([target, name]) => [target, 'Connexion ' + name]),
       ['confidentialite.html', 'Confidentialité'],
       ['conditions-generales.html', 'Conditions générales']
     ]]

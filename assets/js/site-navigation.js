@@ -4,32 +4,41 @@
   const navigation = header?.querySelector('.nav-links');
   const products = header?.querySelector('[data-site-products]');
   if (!toggle || !navigation || !products) return;
+  // Menus déroulants de l'en-tête : « Produits » et « Connexion » (un par produit). Un seul ouvert à la fois.
+  const menus = [products, header.querySelector('[data-site-login]')].filter(Boolean);
 
   const mobile = window.matchMedia('(max-width: 760px)');
+  function closeMenus(except) {
+    for (const menu of menus) if (menu !== except) menu.open = false;
+  }
   function setMenuOpen(open) {
     navigation.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    if (!open) products.open = false;
+    if (!open) closeMenus();
   }
 
+  for (const menu of menus) {
+    menu.addEventListener('toggle', () => { if (menu.open) closeMenus(menu); });
+  }
   toggle.addEventListener('click', () => setMenuOpen(toggle.getAttribute('aria-expanded') !== 'true'));
   mobile.addEventListener('change', () => setMenuOpen(false));
   navigation.addEventListener('click', event => {
     if (event.target.closest('a')) setMenuOpen(false);
   });
   header.addEventListener('focusout', event => {
-    if (!products.contains(event.relatedTarget)) products.open = false;
+    for (const menu of menus) if (!menu.contains(event.relatedTarget)) menu.open = false;
     if (!header.contains(event.relatedTarget)) setMenuOpen(false);
   });
   document.addEventListener('pointerdown', event => {
-    if (!products.contains(event.target)) products.open = false;
+    for (const menu of menus) if (!menu.contains(event.target)) menu.open = false;
     if (!header.contains(event.target)) setMenuOpen(false);
   });
   header.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
-    if (products.open && products.contains(event.target)) {
-      products.open = false;
-      products.querySelector('summary').focus();
+    const menu = menus.find(item => item.open && item.contains(event.target));
+    if (menu) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
     } else if (mobile.matches && navigation.classList.contains('open')) {
       setMenuOpen(false);
       toggle.focus();

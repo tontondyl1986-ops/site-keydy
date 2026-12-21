@@ -35,10 +35,18 @@ try {
     assert.equal(await nav.getByRole('link', { name: 'Voir Keydy', exact: true }).getAttribute('href'), 'voir-keydy.html');
     // Catalogue injoignable pendant le test : « Essayer / S’abonner » ne doit rien promettre.
     assert.equal(await nav.locator('[data-sales-cta]').isVisible(), false, file + ' › bouton de vente caché');
-    assert.equal(await nav.getByRole('link', { name: 'Connexion', exact: true }).getAttribute('href'), 'https://keydy.be/login');
-    await nav.locator('summary').click();
-    for (const name of ['Tous les produits', 'Keydy Suite', 'Keydy Time', 'Keydy Wallet']) {
-      assert.ok(await nav.getByRole('link', { name, exact: true }).isVisible(), file + ' › ' + name);
+    // « Connexion » demande le produit : chaque logiciel Keydy a ses propres comptes.
+    const login = nav.locator('[data-site-login]');
+    await login.locator('summary').click();
+    for (const [name, href] of [['Keydy Suite', 'https://keydy.be/login'], ['Keydy Wallet', 'https://wallet.keydy.be/wallet/'], ['KeydyCoach', 'https://coach.keydy.be/']]) {
+      const entry = login.getByRole('link', { name: new RegExp('^' + name + '\\b') });
+      assert.ok(await entry.isVisible(), file + ' › Connexion › ' + name);
+      assert.equal(await entry.getAttribute('href'), href, file + ' › Connexion › ' + name);
+    }
+    await nav.locator('[data-site-products] summary').click();
+    assert.equal(await login.evaluate(menu => menu.open), false, file + ' › un seul menu ouvert');
+    for (const name of ['Tous les produits', 'Keydy Suite', 'Keydy Time', 'Keydy Wallet', 'KeydyCoach']) {
+      assert.ok(await nav.locator('[data-site-products]').getByRole('link', { name, exact: true }).isVisible(), file + ' › ' + name);
     }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), file);
   }
@@ -111,7 +119,7 @@ try {
   for (const width of [375, 820]) {
     const mobile = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce' });
     const page = await mobile.newPage();
-    for (const file of ['index.html','produits.html','a-propos.html','contact.html','keydy-suite.html','keydy-time.html','keydy-wallet.html','points-depannage.html']) {
+    for (const file of ['index.html','produits.html','a-propos.html','contact.html','keydy-suite.html','keydy-time.html','keydy-wallet.html','keydy-coach.html','points-depannage.html']) {
       await page.goto(new URL(file, base).href);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), file + ' ' + width);
       if (file === 'index.html' && width === 375) {
@@ -121,11 +129,11 @@ try {
     if (width === 375) {
       const menu = page.getByRole('button', { name: 'Menu principal' });
       await menu.click();
-      await navigation(page).locator('summary').click();
+      await navigation(page).locator('[data-site-products] summary').click();
       await navigation(page).getByRole('link', { name: 'Keydy Time', exact: true }).click();
       assert.equal(new URL(page.url()).pathname, '/keydy-time.html');
       await menu.click();
-      await navigation(page).locator('summary').focus();
+      await navigation(page).locator('[data-site-products] summary').focus();
       await page.keyboard.press('Enter');
       assert.ok(await navigation(page).getByRole('link', { name: 'Keydy Wallet', exact: true }).isVisible());
       await page.keyboard.press('Escape');
@@ -138,7 +146,7 @@ try {
   const noScript = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 800 } });
   const staticPage = await noScript.newPage();
   await staticPage.goto(new URL('produits.html', base).href);
-  await navigation(staticPage).locator('summary').click();
+  await navigation(staticPage).locator('[data-site-products] summary').click();
   await navigation(staticPage).getByRole('link', { name: 'Keydy Wallet', exact: true }).click();
   assert.equal(new URL(staticPage.url()).pathname, '/keydy-wallet.html');
   await noScript.close();

@@ -212,3 +212,28 @@
     border-bottom-left-radius: 0;
   }
 }
+
+/* KeydyCoach : un autre public, présenté à part sous les trois logiciels. */
+.products-other { margin-bottom: clamp(3rem, 6vw, 5rem); }
+.products-other > h2 {
+  margin: 0 0 1rem;
+  color: var(--navy);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+}
+.products-coach {
+  --product-accent: #0b6e78;
+  --product-preview-bg: #d4eff0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+.products-coach .products-preview {
+  align-items: center;
+  height: auto;
+  padding: 1.2rem;
+}
+.products-coach .products-preview img { border-radius: .65rem; }
+@media (max-width: 760px) {
+  .products-coach { display: flex; flex-direction: column; }
+  .products-coach .products-preview { padding-bottom: 0; }
+  .products-coach .products-preview img { border-radius: .65rem .65rem 0 0; }
+}
