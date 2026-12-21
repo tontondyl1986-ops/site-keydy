@@ -448,3 +448,13 @@
 @media (max-width: 560px) {
   .coach-features, .coach-commitments { grid-template-columns: 1fr; }
 }
+.coach-product .product-tag {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--product-tag);
+  color: var(--product-ink);
+  font-size: .8rem;
+  font-weight: 700;
+}
