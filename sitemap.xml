@@ -69,5 +69,6 @@
   <url><loc>https://www.keydy.be/faq.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.keydy.be/voir-keydy.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.keydy.be/abonnement.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.keydy.be/keydy-coach.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.keydy.be/points-depannage.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>

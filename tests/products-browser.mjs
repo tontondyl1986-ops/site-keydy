@@ -30,7 +30,7 @@ const cloudOffers = [
 ];
 const cloudCheckout = (offer, cycle) => `https://wallet.keydy.be/wallet/?offre=${offer}&cycle=${cycle}`;
 // Connexion par produit (menu de l'en-tête et pied de page) et espace KeydyCoach, hors de www.keydy.be.
-const loginLinks = new Set(['https://keydy.be/login', 'https://wallet.keydy.be/wallet/', 'https://coach.keydy.be/', 'https://coach.keydy.be/confidentialite.html']);
+const loginLinks = new Set(['https://keydy.be/login', 'https://wallet.keydy.be/wallet/', 'https://coach.keydy.be/', 'https://coach.keydy.be/confidentialite.html', 'https://coach.keydy.be/conditions.html', 'https://coach.keydy.be/?annuaire']);
 const checkoutLinks = new Set([localCheckout, ...cloudOffers.map(([, offer,, cycle]) => cloudCheckout(offer, cycle))]);
 
 async function checkLocalLinks(page) {
